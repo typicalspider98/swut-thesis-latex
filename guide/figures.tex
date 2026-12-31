@@ -1,0 +1,43 @@
+% 此页保留 Word 原图、可见裁切区与两幅分图的间距。
+% 另换项目图时可直接使用常规 figure、\includegraphics、\caption 和 \label。
+\clearpage
+\begingroup
+\setlength{\parindent}{0pt}
+\captionsetup{labelformat=wordfig,font=wordfigure}
+
+\noindent\begin{tikzpicture}[inner sep=0pt,outer sep=0pt,x=1bp,y=-1bp]
+  \path[use as bounding box] (0,0) rectangle (467.76,668);
+  \begin{scope}[overlay]
+    \begin{scope}
+      \clip (76.95,1.197) rectangle (390,222.685);
+      \node[anchor=north west] at (41.484,-21.965)
+        {\includegraphics[width=368.034bp,height=255.400bp]{assets/diameter.jpeg}};
+    \end{scope}
+    \node[anchor=north] at (233.88,218.9) {%
+      \begin{minipage}{\linewidth}
+        \captionsetup{skip=0pt}
+        \captionof{figure}[9×9阵列硅微孔直径统计分布图]{9\makebox[10.5bp]{×}9阵列硅微孔直径统计分布图}\label{fig:diameter}
+      \end{minipage}};
+    \node[anchor=base west] at (24,261.05) {图中最高的柱表示该直径区间内的微孔数量最多。};
+    \node[anchor=base west] at (24,284.35) {图~\ref{fig:gear} 将两幅相关照片并列展示。左图说明被观察对象的整体形状，右图放大局部，};
+    \node[anchor=base west] at (0,307.85) {便于辨认轮廓。图中保留了各自的比例尺。两幅图的显示宽度接近，实际放大倍数不同，};
+    \node[anchor=base west] at (0,331.15) {比较尺寸时应先核对标尺。};
+    \node[anchor=north west] at (20.3,354.189)
+      {\includegraphics[width=207.743bp,height=155.877bp]{assets/gear.jpeg}};
+    \node[anchor=north west] at (239.6,354.189)
+      {\includegraphics[width=207.843bp,height=155.881bp]{assets/detail.jpeg}};
+    \node[anchor=base] at (124.175,520.75) {\heiti\sffamily\fontsize{10.5bp}{13bp}\selectfont （a）单联硅齿轮};
+    \node[anchor=base] at (343.525,520.75) {\heiti\sffamily\fontsize{10.5bp}{13bp}\selectfont （b）硅齿轮局部};
+    \node[anchor=north] at (233.88,531.7) {%
+      \begin{minipage}{\linewidth}
+        \captionsetup{skip=0pt}
+        \captionof{figure}{ICP 刻蚀的硅微齿轮模具 SEM 照片}\label{fig:gear}
+      \end{minipage}};
+    \node[anchor=base west] at (24,573.75) {两幅分图共用一个图号。说明局部特征时，可直接引用图~\ref{fig:gear}（b）。};
+    \node[anchor=base west] at (24,597.05) {表题放在表格上方。三线表保留顶线、表头下方的分隔线和底线，无需竖线。表中};
+    \node[anchor=base west] at (0,620.35) {各列的量纲、单位和精度应保持一致，缺失值与数值零应明确区分。};
+    \node[anchor=base west] at (24,643.65) {表中参数及单位用“／”分开。跨页的表格沿用原表号和表题，加“（续）”并重复};
+    \node[anchor=base west] at (0,667.15) {表头。正文须在表格出现前交代比较的对象和目的。};
+  \end{scope}
+\end{tikzpicture}\par
+\endgroup

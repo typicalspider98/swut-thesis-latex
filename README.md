@@ -1,28 +1,90 @@
 <div align="center">
 
-# 山东外国语职业技术大学本科毕业设计（论文）LaTeX 模板
+# 山东外国语职业技术大学本科毕业设计报告 LaTeX 模板
 
-**面向全校本科生的中文毕业设计（论文）排版模板**
+**2027 届软件工程专业**
 
-[![Version](https://img.shields.io/badge/version-v0.2.11-1677ff?style=flat-square)](https://gitee.com/typicalspider/swut-thesis-latex/releases)
+[![Version](https://img.shields.io/badge/version-v0.5.0-1677ff?style=flat-square)](https://github.com/typicalspider98/swut-thesis-latex/releases/tag/v0.5.0)
 [![Engine](https://img.shields.io/badge/engine-XeLaTeX-008080?style=flat-square)](#编译器要求)
-[![Online](https://img.shields.io/badge/online-TeXPage-1677ff?style=flat-square)](#快速开始推荐使用在线平台)
+[![Online](https://img.shields.io/badge/online-TeXPage-1677ff?style=flat-square)](#在线使用)
 [![Code License](https://img.shields.io/badge/code%20license-MIT-f5a623?style=flat-square)](LICENSE)
 
-[完整示例 PDF](main.pdf) ·
-[下载 v0.2.10（Gitee）](https://gitee.com/typicalspider/swut-thesis-latex/releases/tag/v0.2.10) ·
-[下载 v0.2.10（GitHub）](https://github.com/typicalspider98/swut-thesis-latex/releases/tag/v0.2.10)
+[**下载 v0.5.0 学生用 ZIP**](https://github.com/typicalspider98/swut-thesis-latex/releases/download/v0.5.0/SWUT-Thesis-LaTeX-v0.5.0.zip) ·
+[**阅读 main.pdf**](main.pdf) ·
+[一页入门](docs/images/readme/preview-quickstart.png) ·
+[Gitee 发行版](https://gitee.com/typicalspider/swut-thesis-latex/releases) ·
+[Gitee 源码](https://gitee.com/typicalspider/swut-thesis-latex/tree/v0.5.0)
 
 </div>
 
-本项目以学校发布的
-`SWUT-2026届毕业设计（论文）格式模板网站公布版.docx`
-为排版规范来源，面向中文本科毕业设计（论文）。模板统一处理封面、
-声明、摘要、目录、正文、图表、参考文献、致谢和附录等版式，使用者
-主要填写论文信息与内容，无需逐项手工调整字体、字号和行距。
+这份模板依据《2027 届软工毕业设计报告格式模板（12.9）》编写。第一次用 LaTeX，可以把它理解成“写好内容，点击编译，生成 PDF”。模板负责封面、页眉页脚、页码、目录、章号、图表清单和参考文献。你负责项目事实、文字、插图、测试数据和引用。
 
-学校 Word 原始模板只用于开发校对，不纳入公开 Git 仓库和发行包；
-公开项目保留依据该文件整理的格式基线和自主编写的 LaTeX 实现。
+> **往届入口**　2026 届通用模板已按原提交封存在 [GitHub v0.2.11](https://github.com/typicalspider98/swut-thesis-latex/tree/v0.2.11) 和 [Gitee v0.2.11](https://gitee.com/typicalspider/swut-thesis-latex/tree/v0.2.11)。[旧版使用说明](https://github.com/typicalspider98/swut-thesis-latex/blob/v0.2.11/README.md)、[旧版入门章节](https://github.com/typicalspider98/swut-thesis-latex/blob/v0.2.11/chapters/latex-quickstart.tex)及[往期发行包](https://github.com/typicalspider98/swut-thesis-latex/releases/tag/v0.2.10)仍可查阅。其他专业请先核对本专业要求。
+
+## 第一次使用
+
+1. **先看成品。** 打开 [main.pdf](main.pdf)，第 31 页是 LaTeX 快速上手，第 6 页蓝色文字可以跳到这里。建议把这份 PDF 另存一份，方便边写边查。
+2. **编译一次。** 在线上传完整的 `SWUT-Thesis-LaTeX-v0.5.0.zip`。本地使用请解压到新目录，在能看到 `main.tex` 的目录运行 `latexmk main.tex`。主文件始终选 `main.tex`，编译器选 **XeLaTeX**。
+3. **换成自己的名字。** 打开 [main.tex](main.tex)，将开头单独一行的 `\swutguidetrue` 改成 `\swutguidefalse`。在 `\studentname{张三}` 中把“张三”换成自己的姓名，重新编译。看到新名字且末页教程消失，说明已进入写作模式。
+4. **开始写作。** 在 `main.tex` 替换题目、个人资料、摘要和关键词。再打开 [引言](chapters/00-introduction.tex)，保留 `\swutintroduction`，从下一行开始写。两段之间空一行。完整替换各章、文献、致谢和附录。
+5. **检查结果。** 封面出现缺字库的红色提示时，请先看[字体说明](fonts/README.md)。交稿前核对封面类型、目录、交叉引用、签名和打印范围，不要提交阅读版或示例数据。
+
+| `main.tex` 开头的开关 | 编译内容 | 修改位置 |
+|---|---|---|
+| `\swutguidetrue`（默认） | 阅读版 31 页，含写作规范、图表范例、文献示例和一页入门 | `guide/` 保存讲义，学生无需修改 |
+| `\swutguidefalse` | 写作版，初始为 21 页实验室预约示例，改写后页数随内容变化 | `main.tex`、`chapters/` 和 `references.bib` |
+
+## 封面标题怎么选
+
+学校样张保留括号，成果形式写“毕业设计”。模板默认沿用这一写法。如果学院或导师要求仅保留一种类型，就修改 `main.tex` 的 `\thesistype{full}`。这项选择只作用于封面，不改两份声明的原文。
+
+| 命令 | 封面大标题 | 成果形式 |
+|---|---|---|
+| `\thesistype{full}` | 毕业设计（论文、创作） | 毕业设计 |
+| `\thesistype{sheji}` | 毕业设计 | 毕业设计 |
+| `\thesistype{lunwen}` | 毕业论文 | 毕业论文 |
+| `\thesistype{chuangzuo}` | 毕业创作 | 毕业创作 |
+
+如需单独填写成果形式，在 `\thesistype` 后使用 `\resultform{毕业设计}`。报告题目另用 `\thesistitle{校园实验室预约系统的设计与实现}` 填写，不超过 25 字，不手动断行。封面、正文页眉和 PDF 标题使用同一题目。
+
+在 `\studentname`、`\studentid`、`\studentclass`、`\major`、`\college` 中依次填写姓名、学号、班级全称、专业和学院。单导师写 `\supervisor{李明}`，双导师写 `\supervisor{李明,王晓华}`。封面日期用 `\coverdate{二〇二七年六月}`。声明页请本人手签，`\commitmentdate{}{}{}` 和 `\authorizationdate{}{}{}` 的三个括号依次填实际年、月、日，也可留空手写。
+
+## 文件和常用语法
+
+| 路径 | 用途 |
+|---|---|
+| [main.tex](main.tex) | 主文件，包含开关、封面资料、中英文摘要、关键词、章节顺序、致谢和附录开关 |
+| [chapters/](chapters/) | 引言、第 1～6 章和附录。文件开头有写作提示。`latex-quickstart.tex` 只在阅读模式载入 |
+| [guide/](guide/) | 阅读版专用的写作要求、图表、公式和文献著录示例 |
+| [assets/](assets/) | 封面标识、示例插图。自己的图片也放在这里 |
+| [references.bib](references.bib) | 写作版的文献数据库 |
+| [examples/](examples/) | 预约规则和十个可运行的 Python 测试，第四章和附录读取这里的代码 |
+| [fonts/](fonts/) | 字库说明和本地字体存放位置 |
+| [swutthesis.cls](swutthesis.cls)、[latexmkrc](latexmkrc)、[tools/](tools/) | 版式、自动编译和 macOS 辅助脚本，通常无需改动 |
+
+在 `.tex` 文件里，反斜杠引出命令，花括号放内容。下面两段可以试写在已有一章的正文中。
+
+~~~tex
+\section{预约冲突的处理}
+两名学生都看见同一个空位。系统应以提交时的状态为准。
+
+第二次提交返回冲突提示，原记录保持不变。% 百分号后面只给作者看
+~~~
+
+段落之间空一行即可，普通段落不用 `\paragraph`。`\\` 只强制换行。要显示百分号、下划线和与号，分别写 `\%`、`\_` 和 `\&`。姓名等资料也要保留命令外层的花括号。
+
+### 摘要和关键词写在哪里
+
+在 `main.tex` 的 `\begin{cnabstract}` 与 `\end{cnabstract}` 之间写中文摘要，英文写在 `enabstract` 环境中。每种摘要末尾各保留一条关键词命令。
+
+~~~tex
+\cnkeywords{软件工程；实验室管理；预约；功能测试}
+\enkeywords{software engineering; lab management; booking; functional testing}
+~~~
+
+中文摘要建议 300～500 字，英文摘要建议 200～300 词，使用第三人称，以一般现在时为主。先写业务场景和问题，再写解决方法、完成的功能、可核实的测试结果与应用价值。两种语言中涉及的人数、数量、单位和结论要一致。摘要不放图表、公式或脚注。
+
+关键词选 3～5 个，由大到小排列。中文用全角分号，英文用半角分号和一个空格分隔，最后一个关键词后不加标点。英文专有名词使用正确的大小写。讲义中的关键词演示实验室预约项目的选词方式，正式报告请替换成自己的研究对象和方法。
 
 ## 模板预览
 
@@ -60,93 +122,91 @@
   <a href="main.pdf"><strong>main.pdf</strong></a>。
 </p>
 
+### 阅读版页码速查
+
+| 纸张顺序 | 阅读重点 |
+|---|---|
+| 1～2 | 封面资料、两份声明、签名与日期 |
+| 3～4 | 中英文摘要写什么，如何挑选与翻译关键词 |
+| 5～7 | 目录、打印说明和图表清单 |
+| 8～14 | 引言、技术选型、标题层次、图例、并列分图、三线表、公式和代码 |
+| 15～25 | 需求、设计、实现、测试与部署、总结和展望 |
+| 26～28 | 不同文献类型的著录示例、文献数量和引用要求 |
+| 29～30 | 致谢、附录的选择与编号 |
+| 31 | LaTeX 快速上手，写作模式自动移除 |
+
+## 分章写作要点
+
+总字数要求为正文不少于 8000 字。下表为各部分建议篇幅，按各项最低建议值相加只有 7700 字，完成后还要复核正文总量。
+
+| 文件 | 建议字数 | 写作与核对内容 |
+|---|---:|---|
+| [引言](chapters/00-introduction.tex) | 1000～1500 | 课题来源、行业背景、岗位场景中的具体问题、理论意义和应用价值 |
+| [第一章 相关技术与理论基础](chapters/01-technology.tex) | 1000～1500 | 技术栈、版本、选型依据，关键算法或理论在项目中的用途，开发和运行环境 |
+| [第二章 系统需求分析](chapters/02-requirements.tex) | 1200～1800 | 技术、经济、操作、法律可行性。角色与 UML 用例图，3～4 个核心用例。非功能指标要可验证，说明数据规模与流转 |
+| [第三章 系统设计](chapters/03-design.tex) | 1500～2000 | 重点章。总体架构、模块关系、流程或时序、E-R 图、表结构和索引。接口列出方法、路径、参数、返回值、错误状态与报文。说明身份、权限和数据保护 |
+| [第四章 系统实现](chapters/04-implementation.tex) | 1500～2000 | 重点章。项目结构、核心配置、数据初始化。展开至少 3 个核心模块，说明前后端交互，附有注释的代码和真实截图。截图保留地址栏或系统标识。单段代码不超过 30 行，代码总篇幅不超过该节三分之一。选取 1～2 个难点并给出验证结果 |
+| [第五章 系统测试与部署](chapters/05-testing.tex) | 1000～1500 | 至少 10 条完整用例。每条写编号、模块、场景、操作步骤、预期结果、实际结果、结论。结论填通过或失败，覆盖异常场景。按需求核对性能、安全及兼容性，提供部署过程与上线验证 |
+| [第六章 总结与展望](chapters/06-conclusion.tex) | 500～800 | 归纳个人工作，据实评价结果、局限与下一步计划 |
+
+## 排版和引用
+
+- 正文用空行分段。第一章沿用 `\swutfirstchapter{相关技术与理论基础}`，其余章节使用标准命令。章、节、小节分别用 `\chapter`、`\section`、`\subsection`。括号编号用单层 enumerate，更细的无编号提示可用 `\textbf{文字}`。
+- 图在正文首次提及后排入，图题在下。表题在上，三线表用 swuttable 和 swuttabular。跨页表按第五章的 swutlongtable 写一次主标题和标签，在续页使用 `\swutcontinuedcaption` 并重复表头。
+- 在图、表的 `\caption` 后添加 `\label`，使用 图~`\ref{fig:architecture}`、表~`\ref{tab:cases}`、式~`\eqref{eq:pass}` 引用。脚注使用 `\footnote{说明文字}`，每页从 1 起算。
+- 参考文献用 `\cite{引用键}` 上标引用。按正文首次引用顺序列出，采用 GB/T 7714—2015。总数不少于 15 篇，其中外文不少于 2 篇，教材类不超过 3 部，且不得作为核心创新依据。数量、文种与资料性质需由作者复核。
+- 致谢一般控制在一页。附录可选，单个附录也从 A 开始。每个附录均另起一章。
+
+插入自己项目的截图时，把文件放进 assets，再用下列结构。截图应与项目版本一致，避免露出账号、个人资料等敏感内容。
+
+~~~tex
+如图~\ref{fig:booking-screen} 所示，页面列出当天的可预约时段。
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.88\linewidth,height=.62\textheight,keepaspectratio]{assets/booking-screen.png}
+  \caption{实验室时段选择界面}\label{fig:booking-screen}
+\end{figure}
+~~~
+
+阅读版的 35 条文献是著录格式范例，未逐条核验书目信息。写作时，请在 [references.bib](references.bib) 填写自己的资料，正文中用 `\cite{codd}` 这类命令标注来源。把 `codd` 换成对应条目的键名，重新编译。未引用的条目不列入文末。引文处出现问号时，先核对键名，再运行完整编译流程。
+
+## 示例和实际提交的区别
+
+项目演示一间实验室、两个时段的预约规则。十条测试对应 [业务函数](examples/booking.py) 和 [验证脚本](examples/verify.py)，仅覆盖本地顺序执行，不代表完整的预约网站已开发、部署或通过验收。可在本目录运行以下命令复核。仅编译报告时无需安装 Python。
+
+~~~sh
+python3 examples/verify.py
+~~~
+
+第四章和附录用 `\lstinputlisting` 读取源代码。替换代码文件后同步修改行号。移除 examples 目录之前，先移除或修改这些引用。示例图用 TikZ 绘制，可在第二、三章直接编辑。
+
+**示例正文未写满 8000 字。** 姓名、学号、班级、学院、教师、日期均为演示值。正式提交时需换成自己的信息、项目材料、截图、实测结果、参考文献和致谢。不要把模板给出的用户代号、部署计划和示例测试当成自己的项目证据。
+
 ## 编译器要求
 
-**本模板必须使用 XeLaTeX 编译，不能使用 pdfLaTeX。** 模板依赖
-XeLaTeX 对 UTF-8 中文、系统字体及 OpenType/TrueType 字体的支持；
-使用 pdfLaTeX 会直接停止编译。项目中的 `latexmkrc` 已设置为调用
-XeLaTeX 和 Biber。系统已安装 `latexmk` 时，可在本地运行
-`latexmk main.tex`；未安装时使用下文列出的四步手动编译流程。
+本项目使用 **XeLaTeX + Biber**。需要 `ctex`、`xeCJK`、`TikZ`、`listings`、`multirow`、`biblatex-gb7714-2015` 等宏包。请保留根目录的 `latexmkrc` 和 `tools/`。下载时优先选择带版本号的学生用 ZIP，主文件直接位于压缩包根目录。平台自动生成的源码压缩包可能多一层外目录，请以 `main.tex` 所在目录作为项目根目录。
 
-## 快速开始（推荐使用在线平台）
+## 在线使用
 
-无需在电脑上安装 LaTeX 环境。请先从
-[Gitee 发行版页面](https://gitee.com/typicalspider/swut-thesis-latex/releases)
-或
-[GitHub Releases](https://github.com/typicalspider98/swut-thesis-latex/releases)
-下载最新版本的 ZIP 压缩包，然后将 ZIP 直接导入在线 LaTeX 平台。
-不要先解压后逐个上传文件，否则容易遗漏目录或资源文件。
-
-### 首选：TeXPage
-
-登录中文界面的 [TeXPage](https://www.texpage.com/) 后，新建项目并直接
-上传模板 ZIP。TeXPage 支持在线编辑、云端编译和即时 PDF 预览；本模板
-实测导入后能够自动识别 **XeLaTeX**，无需手动切换编译器即可完成编译。
-若个别项目未能自动识别，请在项目设置中将编译器改为 **XeLaTeX**，
-并确认主文档为 `main.tex`。
-
-TeXPage 并非完全免费。按其[当前套餐说明](https://www.texpage.com/pricing)，
-免费用户每个项目的单次编译时限为 **30 秒**。本模板完整示例实测能够
-在该时限内编译完成，通常也足够用于一般本科论文；如果论文包含大量
-高分辨率图片、复杂绘图或较多参考文献，仍可能需要精简资源、改用付费
-套餐或转到本地编译。平台套餐与额度可能调整，请以 TeXPage 最新页面
-为准。
-
-### 备选：中国科技云论文协同编辑服务
-
-登录[中国科技云论文协同编辑服务](https://latex.cstcloud.cn/)后，按照
-平台提示上传模板 ZIP。导入后打开项目设置，将 **Compiler** 设置为
-**XeLaTeX**，主文档设置为 `main.tex`，然后执行编译。该服务可使用
-微信扫码登录，服务介绍见
-[中国科技云资源页面](https://www1.cstcloud.cn/resources/452)。
-
-中国科技云等平台的默认编译器可能是 pdfLaTeX。首次导入后应检查项目
-设置，确认已经选择 **XeLaTeX**，再开始编译。
-
-### 关于 Overleaf
-
-本模板原则上可以导入 Overleaf，并仍须选择 XeLaTeX；但完整示例需要
-加载中文字体、参考文献和图表等组件，可能超过 Overleaf 免费计划的
-编译时限。该限制属于平台资源配额，并不表示 LaTeX 源文件存在编译
-错误。需要稳定完成全文编译时，建议优先使用 TeXPage、中国科技云或
-本地环境。
-Overleaf 各计划的编译时限以其
-[官方说明](https://docs.overleaf.com/getting-started/free-and-premium-plans/plan-limits)
-为准。
-
-导入并编译成功后：
-
-1. 修改 `main.tex` 第 2 区的论文题目、作者、学院、专业等信息。
-   `\thesistitle` 保存用于页眉、书签等位置的完整题目；封面需要指定
-   换行时，使用 `\coverthesistitle{第一行\\第二行}`；可选的第三行
-   使用 `\thesissubtitle{副标题}`，没有副标题时删除或注释该命令。
-   诚信承诺书和版权使用授权声明的日期分别使用
-   `\commitmentdate{年}{月}{日}` 与
-   `\authorizationdate{年}{月}{日}` 填写；需要打印后手写时将三个
-   参数留空即可。
-   示例 PDF 中已直接标注“主标题示例”和“副标题示例”，便于辨认。
-2. 在 `chapters/` 中撰写正文，在 `references.bib` 中维护参考文献。
-   第一章“模板快速上手”说明了新建章节、正文分段、插图、引用和
-   编译的推荐写法；正式提交论文时可删除该教程章。
+- [TeXPage](https://www.texpage.com/) 进入新项目后导入完整 ZIP，确认主文档为 `main.tex`，编译器为 XeLaTeX。可查看[平台套餐说明](https://www.texpage.com/pricing)了解使用额度。
+- [中国科技云论文协同编辑服务](https://latex.cstcloud.cn/) 上传 ZIP 后，在项目设置中选择 XeLaTeX，再执行编译。可查阅[服务介绍](https://www1.cstcloud.cn/resources/452)。
+- [Overleaf](https://www.overleaf.com/) 同样以 `main.tex` 为主文件并选 XeLaTeX。如果大量图片或多轮编译超过平台时限，可压缩项目截图或使用本地编译。[平台额度说明](https://docs.overleaf.com/getting-started/free-and-premium-plans/plan-limits)
 
 ## 使用界面
 
-下图首先展示本模板在 TeXPage 中自动使用 XeLaTeX 编译后的界面。其后
-是中国科技云论文协同编辑服务与 TeXstudio 的典型工作界面。中国科技云
-基于开源版 Overleaf 定制研发，因此界面布局与操作方式基本一致。图片
-均可点击放大。
+保留往届的三张操作截图，便于识别项目文件区、编辑区和 PDF 预览区。图中论文内容与本届示例不同，具体菜单以实际界面为准。
 
 <p align="center">
   <a href="docs/images/readme/texpage-workspace.png">
     <img src="docs/images/readme/texpage-workspace.png" width="95%" alt="TeXPage 中文在线编辑、XeLaTeX 编译与 PDF 预览界面">
   </a>
-  <br><sub>TeXPage：导入发行版 ZIP 后，本模板实测可自动识别 XeLaTeX 并完成编译</sub>
+  <br><sub>TeXPage 项目与 PDF 预览</sub>
 </p>
 
 <table>
   <tr>
     <th width="50%">
-      <a href="https://gitee.com/link?target=https%3A%2F%2Flatex.cstcloud.cn%2F">中国科技云论文协同编辑服务（Overleaf）</a>
+      <a href="https://latex.cstcloud.cn/">中国科技云论文协同编辑服务（Overleaf）</a>
     </th>
     <th width="50%">TeXstudio 本地编译</th>
   </tr>
@@ -170,9 +230,9 @@ Overleaf 各计划的编译时限以其
 
 ## 本地编译（可选）
 
-### Windows：MiKTeX + TeXstudio
+### Windows 上使用 MiKTeX 和 TeXstudio
 
-在 Windows 系统中，建议配合 MiKTeX 与 TeXstudio 使用：
+在 Windows 系统中，建议使用 MiKTeX 和 TeXstudio。
 
 - [MiKTeX](https://miktex.org/download) 是 TeX 发行版，提供 XeLaTeX、
   Biber、宏包管理器以及生成 PDF 所需的基础组件。Windows 用户可下载
@@ -185,7 +245,7 @@ MiKTeX 负责提供编译器和宏包，TeXstudio 负责编辑源文件并调用
 工具。TeXstudio 本身不包含完整的 TeX 编译环境，因此应先安装
 MiKTeX，再安装 TeXstudio。
 
-完成安装后，建议进行以下配置：
+完成安装后，建议进行以下配置。
 
 1. 打开 MiKTeX Console，检查并安装可用更新。
 2. 在 MiKTeX Console 中启用缺失宏包的自动安装功能。首次编译本模板
@@ -196,14 +256,14 @@ MiKTeX，再安装 TeXstudio。
 4. 使用 TeXstudio 打开项目根目录中的 `main.tex`，然后执行构建。
 
 如果已经安装并配置好 `latexmk`，也可以在项目根目录通过命令行
-完成自动编译：
+完成自动编译。
 
 ```powershell
 latexmk main.tex
 ```
 
 部分 MiKTeX Basic 环境没有预装可直接使用的 `latexmk`。此时可依次
-运行以下命令，编译结果与自动流程一致：
+运行以下命令，编译结果与自动流程一致。
 
 ```powershell
 xelatex main.tex
@@ -212,124 +272,43 @@ xelatex main.tex
 xelatex main.tex
 ```
 
-### macOS：MacTeX + TeXstudio
+### macOS 上使用 MacTeX 和 TeXstudio
 
 在 macOS 中，建议安装
 [MacTeX](https://tug.org/mactex/mactex-download.html) 与
 [TeXstudio](https://www.texstudio.org/)。MacTeX 提供完整的 TeX Live、
-XeLaTeX、Biber 和 `latexmk`；TeXstudio 用于编辑、构建和 PDF 预览。
-当前 MacTeX 安装包同时原生支持 Apple 芯片与 Intel 芯片，无需分别
-选择所谓的 “OS X” 或 “OS X M1” 版本。
+XeLaTeX、Biber 和 `latexmk`。TeXstudio 用于编辑、构建和 PDF 预览。
 
 1. 安装 MacTeX，完成后重新打开终端和 TeXstudio。
 2. 使用 TeXstudio 打开项目根目录中的 `main.tex`。
 3. 在 TeXstudio 构建设置中将默认编译器设为 **XeLaTeX**，将参考文献
    工具设为 **Biber**。
-4. 执行构建；也可以在项目根目录运行 `latexmk main.tex`。
+4. 执行构建，也可以在项目根目录运行 `latexmk main.tex`。
 
 生成文件为 `main.pdf`。
 
+若 macOS 的通用版 Biber 报 `lipo` 错误，`latexmk main.tex` 会调用 [辅助脚本](tools/biber-macos.sh) 临时提取本机架构的 Biber，运行后清理临时副本。切换模式后若目录仍显示旧信息，可在备份正文后运行 `latexmk -c`，再运行 `latexmk main.tex`。
+
 ## 字体获取与本地使用
 
-公开发行包不直接附带第三方字体文件。需要完整复现学校 Word 模板时，
-请从字体厂商官方渠道取得字体，并将文件放入项目的 `fonts/` 目录。
+公开发行包不附带第三方字体。按 [fonts/README.md](fonts/README.md) 说明，将有权使用的字体放到私人项目的 `fonts/` 下。缺少 `FZXBS.ttf` 时仍可预览，封面会标红。补齐后重新编译。Windows 系统字体和 GB2312 字库文件可能不同，使用替代字体会影响字宽和分页。
 
-- [方正公文写作个人（家庭）版](https://shop.foundertype.com/index.php/AuthOffice/index.html)
-  包含方正小标宋简体、仿宋_GB2312 和楷体_GB2312，适用于个人
-  非商业的文档编辑、显示和打印。
-- [方正小标宋官方字体页面](https://www.foundertype.com/index.php/FontInfo/index/id/164)
-  提供字体介绍、个人非商业授权说明和官方获取入口。
+- [方正公文写作个人版](https://shop.foundertype.com/index.php/AuthOffice/index.html)和[方正小标宋字体页面](https://www.foundertype.com/index.php/FontInfo/index/id/164)提供字体信息和获取入口。
+- 微软提供 [FangSong](https://learn.microsoft.com/en-ie/typography/font-list/fangsong) 与 [KaiTi](https://learn.microsoft.com/en-us/typography/font-list/kaiti) 的字体介绍。
 
-取得字体后，按照 [`fonts/README.md`](fonts/README.md) 中的文件名放置。
-本地编译时模板会自动读取排版所需的本地字体。中国科技云等在线平台
-的用户可将依法取得的字体上传到自己的私人项目 `fonts/` 目录；
-不要将字体文件提交到公开仓库或可公开访问的在线项目。
+## 打印与分发
 
-Windows 自带的仿宋和楷体信息可参阅 Microsoft 官方的
-[FangSong](https://learn.microsoft.com/en-ie/typography/font-list/fangsong)
-和 [KaiTi](https://learn.microsoft.com/en-us/typography/font-list/kaiti)
-页面。系统字体与旧版 `_GB2312` 文件并非同一个字体文件，模板会根据
-实际可用字体自动选择或回退。
+默认按学校 Word 在本机导出 PDF 的实际位置排版，奇偶页正文左边界相同。若按书面要求采用对称装订，文档类一行可改为 `\documentclass[mirror]{swutthesis}`。切换后请按双面方式检查打印预览，偶数页位置随之改变。
 
-当 `FZXBS.ttf` 缺失时，模板仍会生成 PDF，但会在封面固定标题下方
-显示红色字体提示，明确指出当前使用了回退字体以及应放入
-`fonts/` 目录的文件名。缺少学校版式使用的中西文字体时，封面底部
-也会显示相应提示。字体补齐并重新编译后，这些提示会自动消失，避免
-误将使用回退字体的草稿作为正式论文提交。
+按实际生成的 PDF 页面划分打印范围。封面至图表清单单面打印，引言起另取纸张双面打印，沿长边翻页。页码由模板管理，不必插入空白页。打印建议选择 A4、实际大小。
 
-## 已实现的版式与功能
+阅读版的目录按学校样张省略参考文献一项。写作版默认列入参考文献。如需省略该目录项，取消 `main.tex` 中 `\swutbibintocfalse` 行首的注释。无附录时同时注释 `\appendix` 和其后的 `\include{chapters/appendix}`。
 
-- 中文正文优先使用宋体，标题优先使用黑体。
-- 西文和数字优先使用 Times New Roman，图表题中的西文优先使用 Arial。
-- 封面校徽和手写校名使用从 Word 原组合对象直接导出的单张图片，
-  按 Word 中的 397.95 pt × 83.45 pt 原尺寸放置，不使用文字重排校名。
-- 诚信承诺书和版权使用授权声明按照 Word 原模板合排在同一页，
-  两组正文、签名栏和日期栏均保留。
-- 中英文摘要均强制设置 2 字符首行缩进和精确 1.5 倍行距；中英文
-  关键词命令会检查关键词数量是否处于 3～5 个范围。
-- 目录条目使用宋体小四号、18 磅行距，显示到三级标题；章、节和小节
-  条目均使用密集点线连接页码，末端点线紧接页码并保持页码右对齐；
-  图表清单的编号与标题也使用约 3 磅间隔。
-- 正文为宋体小四号、约 23.4 磅基线距、首行缩进 24 磅；一级、二级和三级
-  标题分别使用黑体小三、黑体四号和黑体小四号。各级标题编号与
-  标题文字之间统一使用约 3 磅的普通空格。模板不设四级标题，
-  “（1）”形式统一作为正文列表处理。
-- 图、表和代码块在放不下时会整体转入下一页，并自动阻止后续段落
-  越过它们提前排版，保证最终 PDF 与源文件的阅读顺序一致。
-- 正文版心底部预留 0.3 cm 安全区，页码基线始终保持在距纸张底边
-  约 1.5 cm 的固定位置，不随奇偶页或页面内容变化。
-- 普通三线表使用 `swuttabular`，表格横线固定与正文版心等宽；表题
-  与表格、代码块与相邻正文之间不再叠加额外空行，均按正文行距衔接。
-- 跨页长表格使用 `swutlongtable`；续页自动沿用原表序号，并可重复
-  表名和标题行，图表清单中不会生成重复条目。
-- 致谢标题中保留两个汉字宽度的间隔，致谢正文与普通正文采用相同的
-  字体、行距和首行缩进；附录标题沿用一级标题格式。
-- 示例工程包含六章：第一章提供模板快速上手说明，后续章节依照
-  绪论、研究设计、结果表达、讨论和总结的论文写作逻辑给出内容建议，
-  并演示图表、公式、脚注、程序代码、参考文献、致谢和附录。
-- “毕业设计（论文）”在本地提供相应字体时使用 Word 原模板指定的
-  方正小标宋简体 36 磅，否则使用宋体回退并在 PDF 中显示提醒。
-- 如果目标机器缺少 Windows 字体，模板会回退到 TeX Live 自带的
-  Fandol 和 TeX Gyre 字体并显示提醒，保证草稿仍可编译；正式提交前
-  应补齐字体并在学校指定环境中核对版式。
-- 中文字体由模板在每轮 XeLaTeX 中统一初始化一次，不再先加载 CTeX
-  默认字体后重复覆盖；字体探测结果在同一轮中复用。该优化不改变
-  学生的编译操作，也不改变模板选用的字体和最终版式。
-- 公开仓库暂不附带第三方字体文件；确认再分发授权后方可加入发布包。
-  字体可从上述官方渠道取得，并按照 `fonts/README.md` 放入本地项目。
-
-## 使用提示
-
-- `main.tex`、`chapters/` 和 `references.bib` 是日常写作的主要编辑位置；
-  `swutthesis.cls` 用于统一控制版式，通常不需要修改。
-- 示例中的题目、摘要、正文、参考文献、致谢和附录均应替换为实际内容。
-- 一位指导教师使用 `\supervisor{李老师}`；两位指导教师使用
-  `\supervisor{李明,王小华}`。模板会将两人上下排列，并自动为两字
-  姓名增加一个汉字宽度的间隔。
-- 正文并列项目使用 `enumerate` 环境生成“（1）”编号，不要将
-  `\subsubsection` 当作四级标题使用。
-- 图、表、公式、代码块和参考文献均使用模板已有的示例结构；不手工
-  设置字号、行距、页码、目录点线或编号。
-- 正式提交前，建议在学校指定的字体环境中重新编译并核对最终 PDF。
-
-## 目录结构
-
-```text
-.
-├─ assets/                  校徽等资源
-├─ chapters/                正文章节
-├─ docs/images/readme/      README 使用的模板与编辑界面预览图
-├─ fonts/                   可选字体的放置说明（公开仓库不附字体文件）
-├─ .gitignore               编译产物、私有字体与校内原稿的忽略规则
-├─ swutthesis.cls           模板类文件
-├─ main.tex                 完整示例
-├─ references.bib           参考文献数据库
-├─ latexmkrc                自动化编译配置
-└─ FORMAT-SPEC-v0.2.0.md    从 Word 模板提取的格式基线
-```
+详见 [2027 届版式说明](FORMAT-SPEC-v0.5.0.md)和[本版更新记录](RELEASE-NOTES-v0.5.0.md)。学校 Word 原件、签名和私有字库不进入公开项目。代码与原创文档沿用 [MIT 许可证](LICENSE)，校名、标识、学校样图及第三方材料另见 [NOTICE.md](NOTICE.md)。
 
 ## 版本记录
 
+- **v0.5.0（2026-12-31）** 升级为 2027 届软件工程毕业设计报告模板。整合逐章写作指导与可编译项目示例，增加一页 LaTeX 入门和四种封面标题，更新示例 PDF、预览及分发包。2026 届最后一次提交以 `v0.2.11` 保留。
 - **v0.2.11（2026-09-20）**：修复封面信息区取值字距被拉开的问题。此前
   学生姓名、学院、专业和指导教师等短取值放在固定宽度的居中栏中时，
   会触发 xeCJK 的弹性字符间胶，出现“张 涛”式的字间空隙；现在该胶固定

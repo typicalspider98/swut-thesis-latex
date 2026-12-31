@@ -1,0 +1,12 @@
+% 附录可选。自动编号从 A 开始。不要在标题中手写“附录A”。
+\chapter{实验室预约规则示例代码}\label{app:code}
+下面列出查询和取消操作。时段和预约人通过参数传递，取消函数同时检查两项条件。示例程序只使用内存数据库，读者可以独立运行，不需要连接校园业务系统。
+
+\lstinputlisting[language=Python,firstline=12,lastline=15]{examples/booking.py}
+\lstinputlisting[language=Python,firstline=33]{examples/booking.py}
+
+复核时，在项目目录中执行以下命令。
+\begin{lstlisting}
+python3 examples/verify.py
+\end{lstlisting}
+每条测试依次输出用例名称、实际返回值与数据库中的剩余记录。例如，重复预约时应保留甲原先提交的 A1 记录。测试脚本会把实际值与预期值逐项比较，任一检查失败都会报告对应的用例。

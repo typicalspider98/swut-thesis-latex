@@ -1,0 +1,35 @@
+\clearpage
+公式之后应解释变量的含义、取值范围和单位。以下两式沿用原模板的数学示例。写软件设计报告时，选择项目实际使用的计算式，例如响应时间、测试通过率或算法的评价指标，写明数据来自哪次实验。
+
+二项式展开中，$n$ 为不小于 2 的整数，$x$ 为自变量。式~\eqref{eq:binomial} 的第 $k+1$ 项系数是从 $n$ 个因子中选取 $k$ 个因子的组合数。
+
+式~\eqref{eq:fourier} 给出周期为 $2L$ 的函数在适用收敛条件下的傅里叶展开。其中 $L>0$，$a_0/2$ 为常数项，$a_k$ 与 $b_k$ 分别为余弦项和正弦项的系数。
+\begin{equation}\label{eq:binomial}
+  (1+x)^n=1+nx+\frac{n(n-1)}{2!}x^2+\cdots+x^n
+\end{equation}
+\begin{equation}\label{eq:fourier}
+  f(x)=\frac{a_0}{2}+\sum_{k=1}^{\infty}
+  \left(a_k\cos\frac{k\pi x}{L}+b_k\sin\frac{k\pi x}{L}\right)
+\end{equation}
+
+\vspace{-7.30bp}\noindent{\heiti 注释}\par
+正文中需要补充说明的个别术语或特殊情况，可以加脚注。例如，测试记录中多次出现“冷启动”时，应交代本次测试怎样判定冷启动。脚注\footnote{在这个示例中，冷启动指应用进程停止后重新启动并首次请求首页。测试计时起止点仍须在正文中交代。}跟随被解释的文字。文献来源应在正文引用并收入参考文献。
+
+如果同一术语在后文重复出现，可在第一次使用时解释。若某条说明直接决定实验结果如何解读，请把它写入正文，避免读者略过关键条件。这样做也能让读者在对比不同实验的数据时，明确各组数据是否采用了同一种统计口径。
+
+\noindent{\heiti 伪代码和程序片段}\par
+伪代码应突出条件判断、循环和异常处理。程序片段要交代输入、输出和调用位置。下面保留学校模板的 C\# 控制台示例，演示如何引用一段完整代码。
+\begin{lstlisting}[language={[Sharp]C},backgroundcolor={},xleftmargin=0pt]
+using System;
+
+namespace ConsoleApp1
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Hello World!");
+        }
+    }
+}
+\end{lstlisting}

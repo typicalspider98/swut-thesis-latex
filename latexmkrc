@@ -5,3 +5,6 @@ $bibtex = 'biber %O %B';
 $pdf_mode = 5;
 # 目录、交叉引用或参考文献发生变化时允许自动重复编译。
 $max_repeat = 5;
+
+# Compatibility for the macOS universal Biber launcher. Other systems use Biber directly.
+$biber = 'sh tools/biber-macos.sh %O %S' if $^O eq 'darwin';

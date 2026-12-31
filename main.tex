@@ -1,147 +1,90 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
-%
-% 学生通常只需要修改本文件、chapters/ 下的章节文件和 references.bib。
-% swutthesis.cls 是学校版式实现文件，一般不需要在写作过程中修改。
 \documentclass{swutthesis}
 
-% ============================================================================
-% 1. 参考文献数据库
-% ============================================================================
+% 第一步  先编译阅读版，翻到 main.pdf 最后一页看一页入门。
+% 开始写自己的报告时，把紧接着的这一行改成 \swutguidefalse，再编译。
+\swutguidetrue
+
+% 第二步  根据学院要求选择封面。只改下面花括号里的英文单词。
+% full 保留 Word 样张“毕业设计（论文、创作）”，成果形式为毕业设计。
+% sheji 只写毕业设计，lunwen 只写毕业论文，chuangzuo 只写毕业创作。
+% 短标题会同步更新成果形式。声明原文保持不变。
+\thesistype{full}
+% \resultform{毕业设计} % 如须单独指定成果形式，取消行首 % 并修改文字。
+
 \addbibresource{references.bib}
-
-% ============================================================================
-% 2. 论文基本信息（请替换花括号中的示例内容）
-% ============================================================================
-% 完整题目：用于页眉、PDF 书签和文档元数据，不要在这里手工换行。
-\thesistitle{本科毕业论文规范写作示例}
-
-% 封面主标题：只控制封面上的换行，不会改变页眉中的完整题目。
-% 本示例特意写出“主标题示例”，便于从 PDF 中识别前两行的元素类型。
-\coverthesistitle{主标题示例：本科毕业论文\\规范写作示例}
-
-% 可选副标题：显示为封面题目区的第三行；没有副标题时删除或注释此行。
-\thesissubtitle{副标题示例：以某高校为例}
-
-\studentname{张三}
-\studentid{2026000000}
+\ifswutguide
+  \input{guide/setup}
+\else
+% 第三步  在写作模式中，把花括号内的示例换成自己的资料。保留命令名和括号。
+% \swutbibintocfalse % 若学院要求参考文献不进目录，则取消本行注释。
+% 题目不超过 25 字，一般不加副标题。封面自动折行，页眉和 PDF 使用同一题目。
+\thesistitle{校园实验室预约系统的设计与实现}
+\studentname{张三} % 作者姓名，同时写入 PDF 文档属性
+\studentid{2023000001} % 学号按原样填写，保留开头的 0
+\studentclass{软件工程2301班} % 填班级全称
+\major{软件工程}
 \college{信息工程学院}
-\major{计算机科学与技术}
-% 一位教师直接填写姓名；两位教师用英文逗号分隔，封面会自动分成两行。
-% 两字姓名自动空开一个汉字宽度，三字姓名保持紧排。
-\supervisor{李老师}
-% \supervisor{李明,王小华}
-\coverdate{二〇二六年六月}
+\supervisor{李明,王晓华} % 单导师可直接写 \supervisor{李明}
+\coverdate{二〇二七年六月}
+% 签名留给本人手签。日期可留空，或按实际情况填写三项。
+\commitmentdate{}{}{}
+\authorizationdate{}{}{}
 
-% 诚信承诺书与版权使用授权声明的日期；如需打印后手写，可将三项留空。
-\commitmentdate{2026}{6}{20}
-\authorizationdate{2026}{6}{20}
+\fi
 
-% ============================================================================
-% 3. 文档开始
-% ============================================================================
 \begin{document}
-
-% 封面、封二空白页、诚信承诺书与版权使用授权声明
+\ifswutguide
+  \input{guide/report}
+  \input{chapters/latex-quickstart}
+\else
+% 第四步  以下是可改写的正文。目录、页眉、页码和图表编号由模板生成。
 \maketitle
-\swutblankpage
 \makecopyrightstatements
-
-% ----------------------------------------------------------------------------
-% 中文摘要
-% ----------------------------------------------------------------------------
+% 中文摘要 300～500 字，英文摘要 200～300 词。下文对应 examples/ 中的教学程序。
+% 写作时替换为自己的问题、技术路线、功能、具体测试数据与结论，勿加入图表、公式和脚注。
 \begin{cnabstract}
-摘要应是一篇能够独立阅读的内容概括。在不依赖正文、图表和注释的
-情况下，依次交代毕业设计（论文）的研究目的、研究对象或核心问题、
-采用的方法与实施过程、获得的主要结果、形成的结论，以及具有价值
-的创新或实践贡献。开头可用一至两句话说明研究要解决的问题及其
-意义，随后说明数据、材料、技术路线或分析方法，再用准确的定量或
-定性表述给出最重要的发现，最后概括结论、适用范围和必要的限制。
-若研究包含多项结果，应按照重要程度组织，而不是照搬正文目录逐项
-罗列。摘要不宜写成长篇背景介绍，不引用参考文献，不使用图表、公式
-和脚注，也不写“本文将在”等尚未完成的计划性表述。语言应客观、
-凝练、完整，避免空泛评价、宣传性措辞和无法验证的绝对化结论。
-中文摘要一般以三百至五百字为宜，并与正文结论及英文摘要保持一致。
-完成全文后，应再次核对摘要中的研究对象、样本数量、关键数据和主要
-结论，确保读者仅阅读摘要即可理解论文研究了什么、怎样开展研究、
-得到了什么结果，以及这些结果具有什么理论意义或实践价值。
-\cnkeywords{研究目的；研究方法；研究结果；主要结论}
+实验室使用共享表格登记预约时，两名学生可能在同一时段填写同一间实验室。管理员需要逐条核对冲突，也很难从被覆盖的记录中确认预约归属。为说明如何在提交时识别这类冲突，本设计选取单间实验室的两个固定时段，使用 Python 和 SQLite 实现了查询、预约与取消三个操作。程序把时段编码设为预约表的主键，提交时根据写入结果判断时段是否仍可使用，取消时同时核对时段与预约人。测试在独立的内存数据库中执行，每次操作后同时检查返回信息和数据库记录。十项功能测试全部通过。其中，第二名学生重复预约同一时段时收到冲突提示，第一名学生的记录保持不变。非预约人尝试取消时，程序也保留了原记录。结果表明，在给定时段和顺序执行条件下，该方案可以避免重复登记，并能区分本人取消与他人误操作。样例只验证了预约规则，多用户同时提交、网络中断后的重试和跨日预约仍需单独测试。
+% 保留命令。选 3～5 个词，范围由大到小，中文分号隔开，末尾不加标点。
+\cnkeywords{软件工程；实验室管理；预约；功能测试}
 \end{cnabstract}
 
-% ----------------------------------------------------------------------------
-% 英文摘要
-% ----------------------------------------------------------------------------
+% 英文与中文的目的、方法、数据和结论须一致。以第三人称、一般现在时为主。
 \begin{enabstract}
-An abstract should provide a self-contained account of the graduation project
-or thesis. Without requiring the reader to consult the main text, figures, or
-notes, it should state the research objective, the object or central question,
-the methods and procedures, the principal results, the conclusions, and any
-meaningful theoretical or practical contribution. The opening sentences may
-identify the problem and explain why it deserves investigation. The following
-sentences should describe the data, materials, technical route, experiment, or
-analytical method used in the study. The most important findings should then
-be reported with precise quantitative or qualitative evidence, followed by a
-concise conclusion and, where necessary, the scope and limitations of the
-result. If several findings are presented, they should be ordered by
-importance instead of repeating the chapter sequence. The abstract should not
-become an extended literature review, cite references, or contain figures,
-tables, formulas, and footnotes. It should also avoid promises such as “this
-study will” after the research has been completed. Objective and verifiable
-language is preferred to promotional claims or unsupported superlatives. An
-English abstract of approximately 200 to 300 words is recommended and should
-correspond to the Chinese abstract in research content and conclusions. After
-the full thesis has been revised, the author should verify the research object,
-sample size, key data, and conclusions stated in both abstracts so that a
-reader can understand what was studied, how the work was conducted, what was
-found, and why the findings matter.
-\enkeywords{research objective; research method; research result; main conclusion}
+When a laboratory uses a shared spreadsheet for bookings, two students may enter the same room and time slot. An administrator must then check the entries manually and may be unable to identify the original owner of an overwritten booking. This project examines how a reservation service can detect a conflict at submission time. The prototype covers one laboratory and two fixed slots. It uses Python and SQLite to support availability queries, reservations and cancellations. The slot code serves as the primary key of the booking table. The service determines availability from the outcome of the insertion and checks both the slot and the owner before it removes a booking.
+
+Each functional test runs against a separate in-memory database and checks both the returned message and the remaining records. All ten cases pass. When a second student requests an occupied slot, the service reports a conflict and retains the original booking. An attempt to cancel another student's booking also leaves the record intact. These results show that the prototype prevents duplicate entries and distinguishes an owner's cancellation from a request by another student under sequential execution. The tests cover the reservation rules only. Concurrent submissions, retries after network interruptions and bookings across multiple dates require separate evaluation.
+% 英文关键词与中文逐一对应，使用英文分号和空格分隔。
+\enkeywords{software engineering; lab management; booking; functional testing}
 \end{enabstract}
 
-% 目录及图表清单均由章节、图题和表题自动生成。
 \swuttableofcontents
 \listoffiguresandtables
 
-% ============================================================================
-% 4. 正文
-% ============================================================================
+% 引言从第 1 页开始，不占章号。正文不少于 8000 字，教学示例仅演示版式。
+% 打开 chapters/00-introduction.tex，保留 \swutintroduction，替换其后的段落。
+% 段落之间空一行。百分号后的文字是注释。正文中要显示百分号，请写 \%。
+% \include 每次载入一个文件。修改文件名时，本处也要同步修改。
 \mainmatter
-\include{chapters/latex-quickstart}
-\include{chapters/introduction}
-\include{chapters/typesetting}
-\include{chapters/academic-writing}
-\include{chapters/headings-and-contents}
-\include{chapters/conclusion}
+\include{chapters/00-introduction}
+\include{chapters/01-technology}
+\include{chapters/02-requirements}
+\include{chapters/03-design}
+\include{chapters/04-implementation}
+\include{chapters/05-testing}
+\include{chapters/06-conclusion}
 
-% ============================================================================
-% 5. 后置部分
-% ============================================================================
 \backmatter
-
-% 示例中列出数据库内全部文献；正式论文可删除 \nocite{*}，
-% 仅保留正文中通过 \cite 命令实际引用的条目。
-\nocite{*}
+% 在 references.bib 录入实际阅读的资料，在对应正文处写 \cite{codd} 等。
+% codd 是条目的引用键，换成自己的键。仅列出实际引用的条目，按首次引用排序。
 \printbibliography[heading=bibliography,title={参考文献}]
-
-% 致谢内容请在正式提交前替换。
 \begin{acknowledgements}
-致谢宜以简短的文字对课题研究与论文撰写过程中曾直接给予帮助的
-人员，如指导教师、答疑教师及其他人员，表达自己的谢意。致谢不仅
-是一种礼貌，也是对他人劳动的尊重，是治学者应当遵循的学术规范，
-内容一般限一页。正式提交前，请将本段替换为作者本人的真实致谢内容。
+请在此处写下自己的致谢。可以从一次具体的帮助写起，例如谁指出了测试中遗漏的场景，你据此做了什么修改。只感谢实际参与和帮助过你的人，篇幅一般控制在一页以内。
 \end{acknowledgements}
 
-% 附录为可选部分；不需要附录时，可删除从 \appendix 到对应内容。
+% 无附录时同时注释下面两行。有多个附录时，每个附录单独使用 \chapter。
 \appendix
-\chapter{系统主要算法代码清单}
-
-此部分不是必需项。对于一些不宜放在正文中的重要支撑或参考材料，
-可编入附录，附录一般与论文全文装订在一起，并与正文连续编排页码。
-
-附录可包括重要的原始数据记录、详细数学推导过程、程序代码及其说明
-注释、复杂图表、设计图纸、工艺过程卡、调查问卷，以及本科期间发表
-的与毕业设计（论文）相关的论文、技术成果或发明专利等。
-
-如有多个附录，应依次使用大写字母 A、B、C 等编号，每个附录均另页
-开始；只有一个附录时也应编号为附录 A，并设置明确的附录标题。
-
+\include{chapters/appendix}
+\fi
 \end{document}

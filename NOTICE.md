@@ -5,7 +5,7 @@ The LaTeX source code and original documentation in this repository are
 licensed under the MIT License. However, the MIT License does not apply to
 the following materials:
 
-- `assets/swut-wordmark.png`;
+- `assets/emblem.png`, `assets/school-name.png`;
 - the University logo, handwritten University name, and other visual identity
   elements;
 - the official Word thesis template published by the University and any assets
@@ -51,7 +51,7 @@ of International Studies or the appropriate rights holder.
 本仓库中的 LaTeX 模板源代码及原创说明文档依据 MIT License
 发布，但下列资源不属于 MIT License 的授权范围：
 
-- `assets/swut-wordmark.png`
+- `assets/emblem.png`, `assets/school-name.png`
 - 学校校徽、手写校名及其他视觉识别元素
 - 学校发布的 Word 格式模板及从中提取的资源
 - 第三方字体文件

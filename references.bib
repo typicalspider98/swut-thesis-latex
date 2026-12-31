@@ -1,177 +1,90 @@
-% 参考文献数据库示例。
-% 每个条目的首行格式为 @类型{引用键, ...}；正文使用
-% \cite{引用键} 交叉引用。新增条目时请保证引用键不重复。
-
-@book{knuth1984texbook,
-  author    = {Donald E. Knuth},
-  title     = {The TeXbook},
-  publisher = {Addison-Wesley},
-  address   = {Reading, MA},
-  year      = {1984}
+% 课堂样例，只列正文中实际引用的资料。请按自己查阅的文献替换。
+% 中外文合计至少 15 篇，外文至少 2 篇，教材类至多 3 部，不能作为核心创新依据。
+@article{codd,
+  author = {Codd, Edgar F.},
+  title = {A relational model of data for large shared data banks},
+  journal = {Communications of the ACM},
+  year = {1970}, volume = {13}, number = {6}, pages = {377--387},
+  doi = {10.1145/362384.362685}
 }
 
-@manual{ctex2022manual,
-  author       = {{CTeX.Org}},
-  title        = {CTeX 宏集手册},
-  year         = {2022},
-  organization = {CTeX.Org},
-  url          = {https://ctan.org/pkg/ctex}
+@report{isolationstudy,
+  author = {Berenson, Hal and Bernstein, Philip and Gray, Jim and Melton, Jim and O'Neil, Elizabeth and O'Neil, Patrick},
+  title = {A critique of {ANSI SQL} isolation levels},
+  number = {MSR-TR-95-51},
+  institution = {Microsoft Research}, address = {Redmond}, year = {1995}
 }
 
-@book{liu1988vortex,
-  author    = {刘谋佶 and 吕志咏 and 丘成昊 and others},
-  title     = {边条翼与旋涡分离流},
-  address   = {北京},
-  publisher = {北京航空学院出版社},
-  year      = {1988},
-  pages     = {24--27}
+@online{http,
+  author = {Fielding, Roy and Nottingham, Mark and Reschke, Julian},
+  title = {{HTTP} Semantics: {RFC} 9110}, date = {2022-06},
+  url = {https://www.rfc-editor.org/rfc/rfc9110.html}, urldate = {2026-12-31}
 }
 
-@book{wu2010film,
-  author    = {吴自勤 and 王兵},
-  title     = {薄膜生长},
-  address   = {北京},
-  publisher = {科学出版社},
-  year      = {2010},
-  pages     = {63--64}
+@online{json,
+  author = {Bray, Tim},
+  title = {The {JavaScript Object Notation} ({JSON}) data interchange format: {RFC} 8259},
+  date = {2017-12}, url = {https://www.rfc-editor.org/rfc/rfc8259.html}, urldate = {2026-12-31}
+}
+@online{pydb,
+  author = {{Python Software Foundation}}, title = {{sqlite3：SQLite 数据库的 DB-API 2.0 接口}},
+  url = {https://docs.python.org/zh-cn/3/library/sqlite3.html}, urldate = {2026-12-31}
 }
 
-@article{sui2015edm,
-  author  = {隋修武 and 刘观平 and 周铎 and others},
-  title   = {非混粉电火花镜面加工及表面质量检测},
-  journal = {纳米技术与精密工程},
-  year    = {2015},
-  volume  = {13},
-  number  = {1},
-  pages   = {62--68}
+@online{transactions,
+  author = {{SQLite}}, title = {{SQLite Is Transactional}},
+  url = {https://www.sqlite.org/transactional.html}, urldate = {2026-12-31}
 }
 
-@article{kanamori1998shaking,
-  author  = {Kanamori, H.},
-  title   = {Shaking without quaking},
-  journal = {Science},
-  year    = {1998},
-  volume  = {279},
-  number  = {5359},
-  pages   = {2063--2064}
+@online{createtable,
+  author = {{SQLite}}, title = {{CREATE TABLE}},
+  url = {https://www.sqlite.org/lang_createtable.html}, urldate = {2026-12-31}
 }
 
-@thesis{zhu1996fluid,
-  author      = {朱刚},
-  title       = {新型流体有限元法及叶轮机械正反混合问题},
-  institution = {清华大学},
-  address     = {北京},
-  year        = {1996},
-  type        = {博士学位论文}
+
+@online{createindex,
+  author = {{SQLite}}, title = {{CREATE INDEX}},
+  url = {https://www.sqlite.org/lang_createindex.html}, urldate = {2026-12-31}
 }
 
-@proceedings{xin1994information,
-  editor    = {辛希孟},
-  title     = {信息技术与信息服务国际研讨会论文集：A集},
-  address   = {北京},
-  publisher = {中国社会科学出版社},
-  year      = {1994}
+@online{plan,
+  author = {{SQLite}}, title = {{EXPLAIN QUERY PLAN}},
+  url = {https://www.sqlite.org/eqp.html}, urldate = {2026-12-31}
 }
 
-@report{kong1989wind,
-  author      = {孔祥福},
-  title       = {FD-09风洞带地面板条件下的流场校测报告},
-  institution = {北京空气动力研究所},
-  number      = {BG7-270},
-  address     = {北京},
-  year        = {1989}
+
+
+@online{uml,
+  author = {{Object Management Group}}, title = {{Unified Modeling Language 2.5.1}},
+  url = {https://www.omg.org/spec/UML/2.5.1}, urldate = {2026-12-31}
 }
 
-@standard{gb7713,
-  title        = {科学技术报告、学位论文和学术论文的编写格式},
-  number       = {GB 7713—87},
-  organization = {国家标准局},
-  year         = {1987}
+@online{wcag,
+  author = {{World Wide Web Consortium}}, title = {{Web Content Accessibility Guidelines (WCAG) 2.2}},
+  url = {https://www.w3.org/TR/WCAG22/}, urldate = {2026-12-31}
 }
 
-@patent{jiang1989medicine,
-  author = {姜锡洲},
-  title  = {一种温热外敷药制备方案},
-  number = {中国，88105607.3},
-  date   = {1989-07-26}
+@online{isolation,
+  author = {{SQLite}}, title = {{Isolation In SQLite}},
+  url = {https://www.sqlite.org/isolation.html}, urldate = {2026-12-31}
 }
 
-@online{xiao2001publishing,
-  author  = {萧钰},
-  title   = {出版业信息化迈入快车道},
-  date    = {2001-12-19},
-  urldate = {2002-04-15},
-  url     = {http://www.creader.com/news/20011219/200112190019.html}
+@online{unittest,
+  author = {{Python Software Foundation}}, title = {{unittest：单元测试框架}},
+  url = {https://docs.python.org/zh-cn/3/library/unittest.html}, urldate = {2026-12-31}
 }
 
-@book{isidori1989nonlinear,
-  author    = {Isidori, Alberto},
-  title     = {Nonlinear Control Systems},
-  edition   = {2},
-  address   = {New York},
-  publisher = {Springer},
-  year      = {1989},
-  pages     = {32--33}
+@online{jmeter,
+  author = {{Apache Software Foundation}}, title = {{Apache JMeter User’s Manual: Best Practices}},
+  url = {https://jmeter.apache.org/usermanual/best-practices.html}, urldate = {2026-12-31}
 }
 
-@book{peebles2001probability,
-  author    = {Peebles, Peyton Z.},
-  title     = {Probability, Random Variables, and Random Signal Principles},
-  edition   = {4},
-  address   = {New York},
-  publisher = {McGraw-Hill},
-  year      = {2001}
+@online{nginx,
+  author = {{NGINX}}, title = {{Module ngx\_http\_proxy\_module}},
+  url = {https://nginx.org/en/docs/http/ngx_http_proxy_module.html}, urldate = {2026-12-31}
 }
 
-@article{moustafa1995jets,
-  author  = {Moustafa, G. H.},
-  title   = {Interaction of Axisymmetric Supersonic Twin Jets},
-  journal = {AIAA Journal},
-  year    = {1995},
-  volume  = {33},
-  number  = {5},
-  pages   = {871--875}
-}
-
-@thesis{sun1983helicopter,
-  author      = {Sun, Ming},
-  title       = {A Study of Helicopter Rotor Aerodynamics in Ground Effect},
-  institution = {Princeton University},
-  address     = {Princeton},
-  year        = {1983},
-  type        = {Doctoral dissertation}
-}
-
-@report{who1970immune,
-  author      = {{World Health Organization}},
-  title       = {Factors Regulating the Immune Response},
-  institution = {World Health Organization},
-  address     = {Geneva},
-  year        = {1970}
-}
-
-@article{ding2000digital,
-  author  = {丁文祥},
-  title   = {数字革命与竞争国际化},
-  journal = {中国青年报},
-  date    = {2000-11-20},
-  number  = {15}
-}
-
-@inproceedings{chen1997hypersonic,
-  author    = {陈永康 and 李素循 and 李玉林},
-  title     = {高超声速流绕双椭球的实验研究},
-  booktitle = {第九届高超声速气动力会议论文集},
-  address   = {北京},
-  publisher = {北京空气动力研究所},
-  year      = {1997},
-  pages     = {9--14}
-}
-
-@online{hopkinson2009unimarc,
-  author  = {Hopkinson, Alan},
-  title   = {UNIMARC and Metadata: Dublin Core},
-  date    = {2009-04-22},
-  urldate = {2013-03-27},
-  url     = {http://archive.ifla.org}
+@online{backup,
+  author = {{SQLite}}, title = {{SQLite Backup API}},
+  url = {https://www.sqlite.org/backup.html}, urldate = {2026-12-31}
 }

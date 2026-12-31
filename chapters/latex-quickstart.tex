@@ -1,206 +1,41 @@
-% 第一章：按照本模板的实际使用顺序介绍最常用的 LaTeX 操作。
-\chapter{模板快速上手}
+% 仅在阅读版末尾载入，不使用论文的章号或页眉，也不写入论文目录。
+\clearpage
+\thispagestyle{empty}
+\begingroup
+\setstretch{1}\songti\fontsize{11bp}{17bp}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{1bp}\raggedright
+\definecolor{quickink}{HTML}{153951}
+\definecolor{quickteal}{HTML}{006D70}
+\newcommand{\quickstep}[2]{\par\vspace{13bp}%
+  {\heiti\sffamily\fontsize{13bp}{18bp}\selectfont
+  \textcolor{quickteal}{#1}\hspace{10bp}\textcolor{quickink}{#2}\par}\vspace{3bp}}
+\hypertarget{swut-start}{}\pdfbookmark[0]{LaTeX 快速上手}{swut-start-page}
+{\sffamily\heiti\color{quickteal}软件工程\enspace / \enspace 2027 届\hfill 阅读版专页\par}
+\vspace{7bp}
+{\color{quickink}\heiti\sffamily\fontsize{23bp}{28bp}\selectfont LaTeX 快速上手\par}
+\vspace{4bp}
+LaTeX 是一种排版工具。你在源文件中写文字，用命令标明标题、插图和引用。点击“编译”，它就会生成带目录、页眉和页码的 PDF。\par
+\quickstep{01}{打开项目，先生成一份 PDF}
+在线使用 TeXPage 等平台时，导入完整 ZIP，主文件选 \verb|main.tex|，编译器选 XeLaTeX。本地安装好 TeX Live 后，在解压目录的终端运行 \verb|latexmk main.tex|。先确认能看到封面。若有红色字体提示，按 \verb|fonts/README.md| 补齐字体。\par
+\quickstep{02}{改一行切换到写作模式，再填封面}
+在 \verb|main.tex| 开头，把 \verb|\swutguidetrue| 改成 \verb|\swutguidefalse|。\par
+在 \verb|\thesistitle{题目}| 和 \verb|\studentname{姓名}| 中换上自己的信息，再编译。看到自己的名字，且本页消失，就切换成功了。\par
+\verb|\thesistype{full}| 保留样张的完整标题。学院若要求只写“毕业设计”，把 \verb|full| 改为 \verb|sheji|。毕业论文用 \verb|lunwen|，毕业创作用 \verb|chuangzuo|。\par
+\quickstep{03}{写摘要，再试着写两段正文}
+在 \verb|main.tex| 中找到 \verb|cnabstract| 和 \verb|enabstract|，替换中英文摘要。\par
+用 \verb|\cnkeywords{软件工程；实验室管理；预约}| 填 3～5 个关键词。英文关键词写在 \verb|\enkeywords| 中，顺序与中文一致。\par
+在 \verb|chapters/00-introduction.tex| 保留引言命令，试着输入下面两段。中间空一行就会另起一段，段首自动缩进。\par
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{10.5bp}{15bp}\selectfont,backgroundcolor=\color{quickteal!6},aboveskip=5bp,belowskip=5bp]
+两名学生同时看见空位。后一人的登记可能覆盖前一人的记录。
 
-\section{本章目的与阅读方式}
-
-本章用于帮助第一次接触 LaTeX 的学生完成模板配置和基本内容修改，
-不属于毕业设计（论文）的正式研究内容。建议在开始写作前完整阅读
-一遍，并对照源文件实际操作；掌握基本使用方法后，正式提交论文时
-可以删除本章及其在 \texttt{main.tex} 中对应的
-\verb|\include{chapters/latex-quickstart}| 命令。
-
-LaTeX 的基本工作方式是“在源文件中描述文档结构，再由编译器生成
-PDF”。学生只需使用本章介绍的少量命令组织标题、段落、图表和文献，
-模板会自动处理学校要求的字体、字号、行距、编号、目录和页码。
-
-\section{从哪里开始修改}
-
-完成论文写作主要涉及三个位置：
-\begin{enumerate}
-  \item \texttt{main.tex}：填写封面信息、中英文摘要、致谢和附录，
-        并安排各章的先后顺序；
-  \item \texttt{chapters/}：保存正文各章，每一章对应一个
-        \texttt{.tex} 文件；
-  \item \texttt{references.bib}：保存参考文献数据。
-\end{enumerate}
-
-\texttt{swutthesis.cls} 负责字体、字号、行距、页眉页脚和目录等版式，
-正常写作时不修改该文件。模板会自动完成排版，不需要在正文中重复
-设置宋体、黑体、字号、行距或页码。
-
-\section{填写论文基本信息}
-
-\texttt{main.tex} 开头集中放置封面信息。花括号中的示例文字应替换为
-论文的实际信息：
-
-% 封面命令与 main.tex 保持一致，便于直接对照修改。
-\begin{lstlisting}[language={[LaTeX]TeX}]
-\thesistitle{论文完整题目}
-\coverthesistitle{封面题目第一行\\封面题目第二行}
-\thesissubtitle{副标题}
-
-\studentname{姓名}
-\studentid{学号}
-\college{学院名称}
-\major{专业名称}
-\supervisor{李明,王小华}
-\coverdate{二〇二六年六月}
-
-\commitmentdate{2026}{6}{20}
-\authorizationdate{2026}{6}{20}
+为避免重复登记，系统在提交预约时再次检查时段。
 \end{lstlisting}
-
-\verb|\thesistitle| 中填写不换行的完整题目，用于页眉和 PDF 信息。
-封面需要换成两行时，在 \verb|\coverthesistitle| 中使用一次
-\verb|\\|。没有副标题时，删除或注释 \verb|\thesissubtitle| 所在行。
-一位指导教师直接填写姓名；有两位指导教师时，在
-\verb|\supervisor| 中使用英文逗号分隔，模板会自动将两人上下排列。
-两字姓名会自动空开一个汉字宽度，三字姓名不增加字间距。
-\verb|\commitmentdate{年}{月}{日}| 和
-\verb|\authorizationdate{年}{月}{日}| 分别填写诚信承诺书与版权使用
-授权声明的日期。如需在打印后手写日期，可将对应命令写为
-\verb|\commitmentdate{}{}{}| 或 \verb|\authorizationdate{}{}{}|。
-
-中文摘要写在 \texttt{cnabstract} 环境中，关键词写入
-\verb|\cnkeywords{...}|；英文摘要写在 \texttt{enabstract} 环境中，
-关键词写入 \verb|\enkeywords{...}|。直接替换模板中的示例内容即可，
-摘要标题、缩进、行距和关键词样式均会自动生成。
-
-\section{建立正文各章}
-
-正文文件统一放在 \texttt{chapters/} 目录中。例如，新建
-\texttt{chapters/method.tex} 后，可按以下结构开始写作：
-
-\begin{lstlisting}[language={[LaTeX]TeX},float=htbp]
-\chapter{研究方法}
-
-\section{总体方案}
-这里填写正文。
-
-\subsection{数据来源}
-这里填写正文。
-\end{lstlisting}
-
-三个标题命令在 PDF 中依次显示为“第一章”“1.1”和“1.1.1”。
-标题文字中不输入编号，目录和编号由模板自动生成。学校模板不设
-四级标题；需要使用“（1）”组织并列内容时，应使用列表：
-
-\begin{lstlisting}[language={[LaTeX]TeX}]
-\begin{enumerate}
-  \item 第一项内容；
-  \item 第二项内容。
-\end{enumerate}
-\end{lstlisting}
-
-列表编号属于正文而不是标题，模板会让编号行首缩进两个汉字，并使
-列表上下及各项之间的行距与正文保持一致。
-
-新建的章节文件还需要在 \texttt{main.tex} 正文区域加入：
-
-\begin{lstlisting}[language={[LaTeX]TeX}]
-\include{chapters/method}
-\end{lstlisting}
-
-\verb|\include| 的排列顺序就是最终的章节顺序。文件名末尾的
-\texttt{.tex} 不写入命令。
-
-\section{输入正文和分段}
-
-正文直接输入在相应标题下方。两段文字之间保留一个空行，模板会自动
-设置首行缩进和段落行距：
-
-\begin{lstlisting}[language={[LaTeX]TeX}]
-这是第一个自然段。源文件中的普通换行不会开始新段落，
-PDF 会根据页面宽度自动断行。
-
-这是第二个自然段。两个自然段之间保留一个空行。
-\end{lstlisting}
-
-普通正文不使用 \verb|\\| 换段，也不使用连续空格或空行调整位置。
-百分号 \verb|%| 后面的内容只作为源文件注释，不会显示在 PDF 中。
-正文中需要显示百分号、下划线或连接符号时，分别写成
-\verb|\%|、\verb|\_| 和 \verb|\&|。
-
-\section{插入图片、表格和公式}
-
-图片文件放入 \texttt{assets/} 目录，再复制以下代码并替换文件名和
-图题：
-
-\begin{lstlisting}[language={[LaTeX]TeX},float=htbp]
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.72\textwidth]{assets/图片文件名.png}
-  \caption{图片标题}
-  \label{fig:图片标识}
-\end{figure}
-
-如图~\ref{fig:图片标识} 所示，……
-\end{lstlisting}
-
-\verb|\label| 中的标识只在源文件中使用，每个标识应保持唯一。
-正文通过 \verb|\ref| 引用图号，图片移动后编号会自动更新。
-
-表格和公式的完整标准写法已放在
-\texttt{chapters/academic-writing.tex} 中。实际写作时复制其中一个
-完整示例，再替换表题、数据或公式内容即可。表格使用
-\texttt{table} 和 \texttt{swuttable}，独立编号的公式使用
-\texttt{equation}；编号均由模板自动生成。
-
-\section{引用参考文献}
-
-\texttt{references.bib} 已包含图书、期刊论文、学位论文、标准和网络
-资料等示例。新增文献时，复制类型最接近的一条记录，修改作者、题名、
-年份等字段，并设置一个不重复的引用键。例如，数据库中已有引用键
-\texttt{wu2010film}，正文引用方式为：
-
-\begin{lstlisting}[language={[LaTeX]TeX}]
-薄膜生长过程具有明显的阶段性特征\cite{wu2010film}。
-\end{lstlisting}
-
-文献序号和文末参考文献表会自动生成。
-
-正式论文应在 \texttt{main.tex} 中删除 \verb|\nocite{*}|，此后
-参考文献表只列出正文实际引用的记录。
-
-按照学校 Word 模板中的写作要求，正式论文参考文献一般不少于 20 篇，
-其中外文文献不少于 5 篇，书籍不多于 5 部，教材不列入参考文献。
-文末列出的每条文献都应在正文相应位置实际引用，并核对作者、题名、
-年份、页码、网址和访问日期等信息。
-
-\section{编译并查看结果}
-
-如果系统已经安装并配置好 \texttt{latexmk}，可在项目根目录运行：
-
-\begin{lstlisting}[language=bash]
-latexmk main.tex
-\end{lstlisting}
-
-编译完成后查看 \texttt{main.pdf}。修改标题、图表、公式或参考文献后，
-仍使用同一条命令重新编译；\texttt{latexmk} 会自动完成目录、编号、
-交叉引用和参考文献所需的多轮处理。
-
-部分 MiKTeX Basic 环境没有预装可直接使用的 \texttt{latexmk}。此时
-不需要更换模板，可依次执行下面四条命令：
-
-\begin{lstlisting}[language=bash]
-xelatex main.tex
-biber main
-xelatex main.tex
-xelatex main.tex
-\end{lstlisting}
-
-第一轮 XeLaTeX 生成辅助文件，Biber 处理参考文献，后两轮 XeLaTeX
-更新目录、页码和交叉引用。使用 TeXstudio 时，也可以把构建流程配置
-为“XeLaTeX → Biber → XeLaTeX → XeLaTeX”。
-
-写作过程中只维护论文内容，不手工输入章节编号、图表编号、页码或
-目录点线，也不通过空格和换行模拟版式。模板中的示例可以直接复制，
-替换内容后重新编译即可。
-
-\section{进入论文正文示例}
-
-从下一章开始，文档按照“绪论—研究设计与实施—研究结果与规范表达—
-讨论与论文组织—总结与展望”的顺序，演示本科毕业设计（论文）的
-基本结构，并给出各部分可以参考的写作内容。后续文字用于说明每一
-部分应解决的问题，而不是要求学生原样保留；正式写作时应结合本专业
-特点、研究任务和指导教师意见替换为自己的论文内容。
+\verb|%| 后面是注释。要印出百分号，写 \verb|\%|。普通段落无需写 \verb|\paragraph| 或 \verb|\\|。\par
+\quickstep{04}{分节、插图和引用}
+第一章保留原有命令。后续章节可参考下面的写法，序号由模板生成。\par
+\verb|\chapter{系统设计}| \quad \verb|\section{数据设计}| \quad \verb|\subsection{预约表}|\par
+图片放在 \verb|assets/|，插图代码见 README。将文献写入 \verb|references.bib|，在引用处写 \verb|\cite{codd}|，把 \verb|codd| 换成对应条目的键名。\par
+\vspace{9bp}
+{\color{quickteal}\hrule height .7bp}\vspace{6bp}
+{\heiti\color{quickink}提交前}\enspace 逐章替换示例、代码和测试数据，核对目录、图表、引用和签名。确认没有占位文字、红色提示或未解析的问号，再提交最新的 \verb|main.pdf|。\par
+\endgroup

@@ -1,0 +1,49 @@
+% 阅读模式的示范内容。写作模式不载入此文件。
+\maketitle
+\makecopyrightstatements
+\begin{cnabstract}
+\unskip\hspace*{-24bp}\makebox[\linewidth]{\heiti\color{blue}写作提示：写清研究问题、实现方法、测试结果和应用价值。}\par
+摘要应高度概括地陈述本毕业设计的主要内容，包括课题背景与问题、采用的技术路线与方法、完成的主要功能与成果、测试结论与应用价值，要求语言凝练、叙述客观、观点明确、思路清晰，要有具体数据，不使用图、表、公式等。英文摘要应与中文摘要相对应，采用第三人称介绍内容，叙述基本时态为一般现在时。中文摘要以\textbf{300～500字}，英文摘要以\textbf{200～300个词}为宜。
+
+关键词是供检索用的主题词条，关键词数量一般应为\textbf{3～5个}，按外延由大到小排列。中英文关键词的含义和顺序应一致。选择能体现研究领域、项目对象和方法的词，避免只写“系统”“设计”等宽泛词。中文关键词用中文分号分隔，英文关键词用英文分号加一个空格分隔，专有名词首字母大写，普通词用小写。最后一个关键词后不加标点符号。
+\cnkeywords{软件工程；实验室管理；预约；功能测试}
+\end{cnabstract}
+
+\begin{enabstract}
+\unskip\hspace*{-24bp}\makebox[\linewidth]{\heiti\color{blue}英文摘要与中文内容对应。逐项核对目的、方法、数据和结论。}\par\vspace{1.70bp}
+Begin with the task that led to the project. Who needs the software, and what goes wrong in the current process? State the aim of the work. Name the method used to solve the problem and the main functions of the new system. Explain how the team tests those functions. Give a result that a reader can check. For example, if ten tests pass, say what they cover and which cases still need to be tested before the software can be used in practice. State what the result means for users. Leave out figures, tables, formulas and notes.
+
+Write the English abstract in the third person and use the simple present tense. Check that the two versions give the same facts, figures, units and conclusions. Aim for 300 to 500 Chinese characters in the Chinese abstract and 200 to 300 words in English.
+
+Choose three to five keywords that readers can use to find the report. Put the broadest term first and the most specific term last. Match each term to the Chinese list. Use lower case for common nouns and keep proper names capitalized. Put a semicolon and a space between terms. Leave the last term free of punctuation.
+\enkeywords{software engineering; laboratory management; booking; functional testing}
+\end{enabstract}
+
+\swuttableofcontents
+
+\par\vspace{33.1bp}
+{\heiti\color{blue}使用说明\par}
+初次使用请先看末页的\hyperlink{swut-start}{\textcolor{blue}{LaTeX 快速上手}}。各章给出写作要点和建议篇幅。正式写作时切换到写作模式，用自己的项目资料替换示例、插图和测试数据。
+
+请核对目录中的章节标题和正文是否一致。目录、图表清单、页眉、页码和交叉引用会随编译更新。打印时，扉页至图表清单单面打印，正文部分双面打印。
+
+\listoffiguresandtables
+\mainmatter
+\include{guide/00-introduction}
+\include{guide/01-technology}
+\include{guide/02-requirements}
+\include{guide/03-design}
+\include{guide/04-implementation}
+\include{guide/05-testing}
+\include{guide/06-conclusion}
+
+\backmatter
+\include{guide/07-sources}
+
+\begin{acknowledgements}
+致谢宜以简短的文字对课题研究与毕业设计完成过程中曾直接给予帮助的人员（如指导教师、答疑教师及其他人员）表达自己的谢意。致谢不仅是一种礼貌，也是对他人劳动的尊重，是治学者应当遵循的学术规范，内容一般限一页。
+\end{acknowledgements}
+
+% 附录可选。无需附录时一并删除下面两行。
+\appendix
+\include{guide/appendix}

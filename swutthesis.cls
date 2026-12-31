@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}[2020/10/01]
-\ProvidesClass{swutthesis}[2026/09/20 v0.2.11 SWUT undergraduate thesis class]
+\ProvidesClass{swutthesis}[2026/12/31 v0.5.0 SWUT 2027 software engineering report]
 
 % ============================================================================
 % Internal implementation of the SWUT undergraduate thesis template.
@@ -17,26 +17,21 @@
     {Please compile with xelatex.}
 \fi
 
+\newif\ifswut@mirror
+\DeclareOption{mirror}{\swut@mirrortrue}
+\ProcessOptions\relax
 \LoadClass[a4paper,UTF8,zihao=-4,twoside,openany,fontset=none]{ctexbook}
 
-% Page geometry
+% Page geometry, at the PDF point resolution of Word for Mac.
 \RequirePackage{geometry}
 \geometry{
-  a4paper,
-  top=2.5cm,
-  % Word records a 2 cm bottom margin, but its line layout leaves the final
-  % body line above that boundary. Reserve a small visible safety strip so
-  % text and shaded code blocks cannot approach the page number too closely.
-  bottom=2.3cm,
-  inner=2.0cm,
-  outer=2.0cm,
-  bindingoffset=0.5cm,
-  headheight=15pt,
-  headsep=0.35cm,
-  % Keep the page-number baseline at Word's original 1.5 cm from the paper
-  % edge after adding the 0.3 cm body safety strip above it.
-  footskip=0.74cm
+  papersize={595.20bp,841.92bp},
+  top=70.87bp,bottom=56.69bp,
+  inner=70.80bp,outer=56.64bp,
+  headheight=15pt,headsep=-0.20bp,footskip=12.12bp
 }
+% Word's PDF uses a constant left binding margin. Optional mirrored printing.
+\ifswut@mirror\else\geometry{asymmetric}\fi
 
 % Fonts and graphics
 \RequirePackage{fontspec}
@@ -110,9 +105,12 @@
     \setsansfont{TeX Gyre Heros}
     \swut@westernfontfallbacktrue
   }
+% Keep ASCII quotes literal in source code.
+\defaultfontfeatures{Scale=1}
 \IfFontExistsTF{Courier New}
   {\setmonofont{Courier New}}
   {\setmonofont{TeX Gyre Cursor}}
+\defaultfontfeatures{Ligatures=TeX,Scale=1}
 % Keep a dedicated Times New Roman family for the 10.5 pt page number.
 \ifswut@hastimesnewroman
   \newfontfamily\swutpagefont[Scale=1]{Times New Roman}
@@ -128,7 +126,7 @@
 \newif\ifswut@maccjk
 \newif\ifswut@cjkfontfallback
 \IfFontExistsTF{SimSun}
-  {\swut@windowscjktrue}
+  {\IfFontExistsTF{SimHei}{\swut@windowscjktrue}{}}
   {
     \IfFontExistsTF{STSong}
       {\swut@maccjktrue}
@@ -138,7 +136,9 @@
 \ifswut@windowscjk
   \setCJKmainfont[AutoFakeBold=2.5]{SimSun}
   \setCJKsansfont[AutoFakeBold=2.5]{SimHei}
-  \setCJKmonofont{FangSong}
+  % The system can have SimSun without FangSong. CJK in code uses
+  % full-width SimSun so e.g. U+3007 is not lost in a GB2312 font.
+  \setCJKmonofont{SimSun}
   \newCJKfontfamily\swutheaderfont[Scale=1]{SimSun}
   \IfFileExists{fonts/FangSongGB2312.ttf}
     {\setCJKfamilyfont{zhfs}[Path={fonts/}]{FangSongGB2312.ttf}}
@@ -207,7 +207,11 @@
 % Word's 1.5-line paragraphs are snapped to its 317-twip document grid.
 % With the 12 bp body font this renders at about 23.4 bp baseline-to-baseline,
 % rather than setspace's default onehalfspacing value of about 17.9 bp.
-\setstretch{1.625}
+\setstretch{1.62080}
+% CTeX applies its default spacing at the start of the document.
+\newcommand{\swut@bodyglue}{%
+  \xeCJKsetup{PunctStyle=plain,CJKglue={\hskip -.010bp plus .045em minus .026em}}}
+\AddToHook{begindocument/end}{\swut@bodyglue}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0pt}
 % Lists use the body baseline without an additional blank strip between items.
@@ -226,7 +230,7 @@
   labelsep=0.25em,
   align=left
 }
-% The school specification ends at the third heading level
+% The table of contents ends at the third heading level
 % (chapter, section and subsection). Parenthesized numbers belong to lists.
 \setcounter{secnumdepth}{2}
 \setcounter{tocdepth}{2}
@@ -244,9 +248,11 @@
 \newcommand{\swut@subtitle}{}
 \newcommand{\swut@author}{}
 \newcommand{\swut@studentid}{}
+\newcommand{\swut@class}{}
+\newcommand{\swut@resultform}{毕业设计}
 \newcommand{\swut@college}{}
 \newcommand{\swut@major}{}
-\newcommand{\swut@date}{二〇二六年六月}
+\newcommand{\swut@date}{二〇二七年六月}
 \newcommand{\swut@commitmentyear}{}
 \newcommand{\swut@commitmentmonth}{}
 \newcommand{\swut@commitmentday}{}
@@ -262,6 +268,29 @@
 \newcommand{\thesissubtitle}[1]{\gdef\swut@subtitle{#1}}
 \newcommand{\studentname}[1]{\gdef\swut@author{#1}\author{#1}}
 \newcommand{\studentid}[1]{\gdef\swut@studentid{#1}}
+\newcommand{\studentclass}[1]{\gdef\swut@class{#1}}
+\newcommand{\resultform}[1]{\gdef\swut@resultform{#1}}
+% The Word model uses the full heading. Choose a short form only when requested.
+\newcommand{\swut@fullheading}{%
+      \swut@at{84.67}{238.32}{\swutschoolfont\fontsize{36bp}{43.2bp}\selectfont
+         毕\kern4bp业\kern4bp设\kern4bp计\kern4bp（\kern4bp论\kern4bp文\kern4bp、\kern4bp创\kern4bp作\kern4bp）}%
+}
+\newcommand{\swut@coverheading}{\swut@fullheading}
+\newcommand{\swut@shorttype}[2]{%
+  \resultform{#1}%
+  \gdef\swut@coverheading{\swut@center{304.68}{238.32}{%
+    \swutschoolfont\fontsize{36bp}{43.2bp}\selectfont 毕\kern4bp业\kern4bp#2}}}
+\ExplSyntaxOn
+\NewDocumentCommand{\thesistype}{m}{
+  \str_case:nnF {#1}{
+    {full}{\gdef\swut@coverheading{\swut@fullheading}\resultform{毕业设计}}
+    {sheji}{\swut@shorttype{毕业设计}{设\kern4bp计}}
+    {lunwen}{\swut@shorttype{毕业论文}{论\kern4bp文}}
+    {chuangzuo}{\swut@shorttype{毕业创作}{创\kern4bp作}}
+  }{\ClassError{swutthesis}{Unknown~thesis~type:~#1}
+    {Choose~full,~sheji,~lunwen~or~chuangzuo.}}
+}
+\ExplSyntaxOff
 \newcommand{\college}[1]{\gdef\swut@college{#1}}
 \newcommand{\major}[1]{\gdef\swut@major{#1}}
 \newcommand{\coverdate}[1]{\gdef\swut@date{#1}\date{#1}}
@@ -278,20 +307,15 @@
 % and enumeration commas are normalized as separators as a convenience.
 % Two-character names receive one ideographic character of internal spacing;
 % names of any other length are left unchanged.
-\newif\ifswut@twosupervisors
 \ExplSyntaxOn
 \clist_new:N \g_swut_supervisor_clist
-
 \NewDocumentCommand{\supervisor}{m}
   {
     \tl_set:Nn \l_tmpa_tl {#1}
     \tl_replace_all:Nnn \l_tmpa_tl {；} {,}
     \tl_replace_all:Nnn \l_tmpa_tl {、} {,}
+    \tl_replace_all:Nnn \l_tmpa_tl {，} {,}
     \clist_gset:Nx \g_swut_supervisor_clist {\tl_use:N \l_tmpa_tl}
-    \int_compare:nNnTF
-      {\clist_count:N \g_swut_supervisor_clist} > {1}
-      {\global\swut@twosupervisorstrue}
-      {\global\swut@twosupervisorsfalse}
     \int_compare:nNnT
       {\clist_count:N \g_swut_supervisor_clist} > {2}
       {
@@ -322,119 +346,83 @@
       {
         \bool_if:NTF \l_tmpa_bool
           {\bool_set_false:N \l_tmpa_bool}
-          {\\[-4bp]}
+          {\hspace{2em}}
         \swut_format_supervisor_name:n {##1}
       }
+  }
+\cs_new_protected:Npn \swut@checkcover
+  {
+    \tl_set:Nx \l_tmpa_tl { \exp_not:o{\swut@title} }
+    \regex_replace_all:nnN {\s+} {} \l_tmpa_tl
+    \int_compare:nNnT {\tl_count:N \l_tmpa_tl} > {25}
+      {\ClassWarningNoLine{swutthesis}{Title~exceeds~25~characters;~check~the~cover}}
+    \tl_if_empty:NF \swut@subtitle
+      {\ClassWarningNoLine{swutthesis}{The~2027~format~normally~omits~the~subtitle}}
+    \tl_if_empty:NT \swut@class
+      {\ClassWarningNoLine{swutthesis}{Missing~student~class;~set~\string\studentclass}}
   }
 \ExplSyntaxOff
 
 % ----------------------------------------------------------------------------
 % 5. Cover and declaration pages
 % ----------------------------------------------------------------------------
-% In Word, 2 pt character spacing is present at both the paragraph and run
-% levels, so the fixed cover heading has an effective 4 pt gap between glyphs.
-\newcommand{\swut@coverheading}{%
-  毕\kern4bp 业\kern4bp 设\kern4bp 计\kern4bp
-  （\kern4bp 论\kern4bp 文\kern4bp ）}
-
-% #1 label, #2 value, #3 text vertical coordinate, #4 underline coordinate.
-\newcommand{\swut@coverrow}[4]{%
-  \node[anchor=north west,inner sep=0pt]
-    at ([xshift=108bp,yshift=-#3]current page.north west)
-    {{\heiti\sffamily\fontsize{15bp}{18bp}\selectfont
-      \makebox[78bp][l]{#1}}};
-  % xeCJK's inter-character glue can stretch inside this fixed-width centred
-  % paragraph, which visibly spreads the characters of short values such as
-  % the student name or the college.  Pinning the glue to its natural width
-  % reproduces Word's even setting without touching the rest of the row.
-  \node[anchor=north,inner sep=0pt,text width=318.5bp,align=center]
-    at ([xshift=347.25bp,yshift=-#3]current page.north west)
-    {{\heiti\sffamily\fontsize{15bp}{18bp}\selectfont
-      \xeCJKsetup{CJKglue={\hskip 0pt}}%
-      #2}};
-  % Word renders these form lines as 1.44 pt filled rules.
-  \draw[line width=1.44bp]
-    ([xshift=188bp,yshift=-#4]current page.north west) --
-    ([xshift=506.5bp,yshift=-#4]current page.north west);
-}
-
+% All coordinates are measured from the upper left of the exported Word page.
+% With the guide flag off all cover fields are populated from main.tex.
+\newif\ifswutguide
+\newcommand{\swut@at}[3]{%
+  \node[anchor=base west] at ([xshift=#1bp,yshift=-#2bp]current page.north west) {#3};}
+\newcommand{\swut@center}[3]{%
+  \node[anchor=base] at ([xshift=#1bp,yshift=-#2bp]current page.north west) {#3};}
+\newcommand{\swut@coverrow}[5][187.92]{%
+  \swut@at{108.24}{#4}{\heiti\sffamily\fontsize{15bp}{18bp}\selectfont #2}%
+  \swut@center{347.28}{#4}{\heiti\sffamily\fontsize{15bp}{18bp}\selectfont #3}%
+  \draw[line width=1.44bp] ([xshift=#1bp,yshift=-#5bp]current page.north west) --
+    ([xshift=506.64bp,yshift=-#5bp]current page.north west);}
 \newsavebox{\swut@covertitlebox}
-\newcommand{\swut@covertitley}{-294.50bp}
 \renewcommand{\maketitle}{%
+  \ifswutguide\else\swut@checkcover\fi
   \begin{titlepage}
     \thispagestyle{empty}
-    % Measure the rendered title, so an absent subtitle or a short title does
-    % not leave the only title line in the upper slot of a two-line layout.
-    \sbox{\swut@covertitlebox}{\parbox[t]{323bp}{%
-      \centering
-      \setstretch{1}%
-      \setlength{\parindent}{0pt}%
-      \setlength{\parskip}{0pt}%
-      \heiti\fontsize{22bp}{33bp}\selectfont
+    \sbox{\swut@covertitlebox}{\parbox[c]{332bp}{%
+      \centering\setstretch{1}%
+      \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+      \heiti\sffamily\fontsize{22bp}{36bp}\selectfont
       \swut@covertitle\par
-      \ifx\swut@subtitle\@empty\else
-        \swut@subtitle\par
-      \fi
+      \ifx\swut@subtitle\@empty\else\swut@subtitle\par\fi
     }}%
-    \def\swut@covertitley{-294.50bp}%
-    \ifdim\dimexpr\ht\swut@covertitlebox+\dp\swut@covertitlebox\relax<40bp
-      \def\swut@covertitley{-332.00bp}%
-    \fi
-    \begin{tikzpicture}[remember picture,overlay]
-      % The group is exported unchanged from Word's two-picture Group 13.
-      % Its rendered Word bounds are 397.95 pt × 83.45 pt at
-      % x=105.75 pt, y=94.92 pt.
-      \node[anchor=north west,inner sep=0pt]
-        at ([xshift=105.75bp,yshift=-94.72bp]current page.north west)
-        {\includegraphics[width=397.95bp,height=83.45bp]
-          {assets/swut-wordmark.png}};
-
-      % Word contains three leading spaces before this heading.  The 30 pt
-      % horizontal shift reproduces its rendered position without preserving
-      % those invisible placeholder characters.
-      \node[anchor=north,inner sep=0pt]
-        at ([xshift=30bp,yshift=-211.00bp]current page.north)
-        {{\swutschoolfont\fontsize{36bp}{43.2bp}\selectfont
-          \swut@coverheading}};
-      \ifswut@schoolfontfallback
-        \node[anchor=north,inner sep=0pt,text=red!80!black]
-          at ([yshift=-258bp]current page.north)
-          {{\songti\rmfamily\fontsize{8.5bp}{10.5bp}\selectfont
-            字体提示：当前未检测到方正小标宋简体，以上标题已使用宋体回退；
-            请将合法取得的 \texttt{FZXBS.ttf} 放入 \texttt{fonts/}
-            文件夹后重新编译。}};
-      \fi
-
-      \node[anchor=north west,inner sep=0pt]
-        at ([xshift=76.50bp,yshift=-337.00bp]current page.north west)
-        {{\heiti\sffamily\fontsize{22bp}{33bp}\selectfont
-          题\hspace{20bp}目}};
-
-      % The measured box retains the original multi-line position. A single
-      % line moves down to align with the 题目 label without an empty upper row.
-      \node[anchor=north,inner sep=0pt]
-        at ([xshift=345bp,yshift=\swut@covertitley]current page.north west)
-        {\usebox{\swut@covertitlebox}};
-
-      % Keep the 38.5 bp underline grid, but place each text row in the lower
-      % half of its cell.  This gives the current value a closer visual
-      % relationship with its own underline than with the preceding row.
-      \swut@coverrow{学生姓名：}{\swut@author}{476.00bp}{498.00bp}
-      \swut@coverrow{学\hspace{18bp}号：}{\swut@studentid}{514.50bp}{536.50bp}
-      \swut@coverrow{学\hspace{18bp}院：}{\swut@college}{553.00bp}{575.00bp}
-      \swut@coverrow{专\hspace{18bp}业：}{\swut@major}{591.50bp}{613.50bp}
-      \ifswut@twosupervisors
-        % Two names need extra room above the underline.  A restrained 2 bp
-        % downward offset keeps the row visually lower without touching the
-        % rule when the fallback CJK font has a deeper glyph box.
-        \swut@coverrow{指导教师：}{\swutformatsupervisors}{625.00bp}{660.00bp}
+    \begin{tikzpicture}[remember picture,overlay,inner sep=0pt,outer sep=0pt]
+      \xeCJKsetup{PunctStyle=plain,CJKglue={\hskip 0pt}}
+      % Two original PNG files from word/media, without resampling.
+      \node[anchor=north west] at ([xshift=105.75bp,yshift=-94.924bp]current page.north west)
+        {\includegraphics[width=89.114bp,height=83.450bp]{assets/emblem.png}};
+      \node[anchor=north west] at ([xshift=194.864bp,yshift=-125.650bp]current page.north west)
+        {\includegraphics[width=308.870bp,height=29.946bp]{assets/school-name.png}};
+      \swut@coverheading
+      \swut@at{187.67}{295.22}{\swutschoolfont\fontsize{22bp}{33bp}\selectfont
+         \xeCJKsetup{CJKglue={\hskip 4bp}}成果形式\kern4bp：\swut@resultform}
+      \swut@at{98.57}{402.92}{\heiti\sffamily\fontsize{22bp}{33bp}\selectfont 题\hspace{22bp}目}
+      \ifswutguide
+        \swut@at{241.47}{348.52}{\heiti\sffamily\fontsize{22bp}{33bp}\selectfont
+           {\ifswut@windowscjk\fontspec{SimHei}\fi ××\kern0pt不得超过}\kern5.50bp25\kern5.50bp{\ifswut@windowscjk\fontspec{SimHei}\fi 字\kern0pt××}}
+        \swut@at{190.56}{466.82}{\color{blue}\heiti\fontsize{12bp}{18bp}\selectfont
+          说明：一般不添加副标题}
       \else
-        \swut@coverrow{指导教师：}{\swutformatsupervisors}{630.00bp}{652.00bp}
+        \node at ([xshift=358.25bp,yshift=-395.03bp]current page.north west)
+          {\usebox{\swut@covertitlebox}};
       \fi
-
-      \node[anchor=north,inner sep=0pt]
-        at ([yshift=-742.50bp]current page.north)
-        {{\heiti\sffamily\fontsize{15bp}{22.5bp}\selectfont\swut@date}};
+      \swut@coverrow{学生姓名：}{\swut@author}{514.52}{528.24}
+      \swut@coverrow{学\hspace{30bp}号：}{\swut@studentid}{552.92}{566.64}
+      \swut@coverrow{班\hspace{30bp}级：}{\swut@class}{591.12}{605.04}
+      \swut@coverrow{专\hspace{30bp}业：}{\swut@major}{629.52}{643.44}
+      \swut@coverrow{学\hspace{30bp}院：}{\swut@college}{667.92}{681.60}
+      \swut@coverrow[187.20]{指导教师：}{\ifswutguide
+        \ifswut@windowscjk\fontspec{SimHei}\fi XXX\kern15bp XXX\else\swutformatsupervisors\fi}{706.32}{720.00}
+      \swut@center{304.68}{761.52}{\heiti\sffamily\fontsize{15bp}{22.5bp}\selectfont
+        \ifswutguide 二〇\hspace{22.5bp}年\hspace{22.5bp}月\else\swut@date\fi}
+      \ifswut@schoolfontfallback
+        \swut@center{304.68}{325}{\color{red}\songti\fontsize{9bp}{11bp}\selectfont
+        缺少方正小标宋简体，请补齐 \texttt{fonts/FZXBS.ttf} 后重新编译。}
+      \fi
       \ifswut@cjkfontfallback
         \node[anchor=north,inner sep=0pt,text=red!80!black]
           at ([yshift=-779bp]current page.north)
@@ -461,89 +449,43 @@
   \clearpage
 }
 
-% #1 signature row coordinate; #2 underline/date reference coordinate;
-% #3 year; #4 month; #5 day. Empty date fields leave room for handwriting.
-\newcommand{\swut@declarationsignature}[5]{%
-  \node[anchor=north west,inner sep=0pt]
-    at ([xshift=317.5bp,yshift=-#1]current page.north west)
-    {{\songti\rmfamily\fontsize{12bp}{18bp}\selectfont 作者签名：}};
-  % 原 Word 模板提示：“（手签）（完稿请删除）”。
-  % 该内容仅用于提醒作者在打印稿上手写签名，不输出到最终 PDF。
-  \draw[line width=0.5bp]
-    ([xshift=382.5bp,yshift=-#2]current page.north west) --
-    ([xshift=539bp,yshift=-#2]current page.north west);
-  \node[anchor=north west,inner sep=0pt]
-    at ([xshift=317.5bp,yshift=-\dimexpr#2+22bp\relax]current page.north west)
-    {{\songti\rmfamily\fontsize{12bp}{18bp}\selectfont
-      日\hspace{24bp}期：}};
-  \node[anchor=north west,inner sep=0pt,text width=34.5bp,align=center]
-    at ([xshift=388.5bp,yshift=-\dimexpr#2+22bp\relax]current page.north west)
-    {{\rmfamily\fontsize{12bp}{18bp}\selectfont #3}};
-  \node[anchor=north west,inner sep=0pt]
-    at ([xshift=424bp,yshift=-\dimexpr#2+22bp\relax]current page.north west)
-    {{\songti\fontsize{12bp}{18bp}\selectfont 年}};
-  \node[anchor=north west,inner sep=0pt]
-    at ([xshift=470bp,yshift=-\dimexpr#2+22bp\relax]current page.north west)
-    {{\songti\fontsize{12bp}{18bp}\selectfont 月}};
-  \node[anchor=north west,inner sep=0pt]
-    at ([xshift=516bp,yshift=-\dimexpr#2+22bp\relax]current page.north west)
-    {{\songti\fontsize{12bp}{18bp}\selectfont 日}};
-  \node[anchor=north west,inner sep=0pt,text width=31bp,align=center]
-    at ([xshift=438bp,yshift=-\dimexpr#2+22bp\relax]current page.north west)
-    {{\rmfamily\fontsize{12bp}{18bp}\selectfont #4}};
-  \node[anchor=north west,inner sep=0pt,text width=31bp,align=center]
-    at ([xshift=484bp,yshift=-\dimexpr#2+22bp\relax]current page.north west)
-    {{\rmfamily\fontsize{12bp}{18bp}\selectfont #5}};
-  \draw[line width=0.5bp]
-    ([xshift=388.5bp,yshift=-\dimexpr#2+34bp\relax]current page.north west) --
-    ([xshift=423bp,yshift=-\dimexpr#2+34bp\relax]current page.north west);
-  \draw[line width=0.5bp]
-    ([xshift=438bp,yshift=-\dimexpr#2+34bp\relax]current page.north west) --
-    ([xshift=469bp,yshift=-\dimexpr#2+34bp\relax]current page.north west);
-  \draw[line width=0.5bp]
-    ([xshift=484bp,yshift=-\dimexpr#2+34bp\relax]current page.north west) --
-    ([xshift=515bp,yshift=-\dimexpr#2+34bp\relax]current page.north west);
+% The wording and eight line breaks in the two declarations are fixed.
+\newcommand{\swut@sign}[7]{%
+  \swut@at{317.28}{#1}{作者签名：}
+  \ifswutguide
+    \swut@at{392.84}{#1}{\color{red}\fontsize{11.76bp}{14bp}\selectfont\raisebox{.20bp}{\scalebox{1.069}[1]{（手签）（完稿请删除）}}}
+  \fi
+  \swut@at{317.28}{#3}{日\hspace{24bp}期：}
+  \swut@at{388.08}{#3}{\ifswutguide 20\else\makebox[36bp]{#5}\fi}
+  \swut@at{424.08}{#3}{年}
+  \swut@center{451.08}{#3}{#6}
+  \swut@at{466.08}{#3}{月}
+  \swut@center{496.08}{#3}{#7}
+  \swut@at{514.08}{#3}{日}
+  \draw[line width=.48bp] ([xshift=382.56bp,yshift=-#2bp]current page.north west)
+    -- ++(156bp,0pt);
+  \draw[line width=.48bp] ([xshift=388.08bp,yshift=-#4bp]current page.north west)
+    -- ++(36bp,0pt) ++(12bp,0pt) -- ++(30bp,0pt) ++(12bp,0pt) -- ++(36bp,0pt);
 }
-
 \newcommand{\makecopyrightstatements}{%
-  \clearpage
-  \thispagestyle{empty}
-  \begin{tikzpicture}[remember picture,overlay]
-    \node[anchor=north,inner sep=0pt]
-      at ([yshift=-71bp]current page.north)
-      {{\heiti\sffamily\fontsize{15bp}{18bp}\selectfont 诚信承诺书}};
-    \node[anchor=north west,inner sep=0pt]
-      at ([xshift=71bp,yshift=-118bp]current page.north west)
-      {\parbox[t]{453.5bp}{%
-        \songti\rmfamily\fontsize{12bp}{18bp}\selectfont
-        \setlength{\parindent}{24bp}%
-        本人郑重声明：所呈交的毕业设计（论文）是本人在指导教师的指导下
-        独立开展工作所取得的成果。尽我所知，除了文中特别加以标注和致谢
-        的内容外，本设计（论文）不包含任何其他个人或集体已经发表或撰写
-        的成果作品。对本设计（论文）所涉及的研究工作作出贡献的其他个人
-        和集体，均已在文中以明确方式标明。\par}};
-    \swut@declarationsignature{241.5bp}{275bp}
-      {\swut@commitmentyear}{\swut@commitmentmonth}{\swut@commitmentday}
-
-    \node[anchor=north,inner sep=0pt]
-      at ([yshift=-360.5bp]current page.north)
-      {{\heiti\sffamily\fontsize{15bp}{18bp}\selectfont 版权使用授权声明}};
-    \node[anchor=north west,inner sep=0pt]
-      at ([xshift=71bp,yshift=-407.5bp]current page.north west)
-      {\parbox[t]{453.5bp}{%
-        \songti\rmfamily\fontsize{12bp}{18bp}\selectfont
-        \setlength{\parindent}{24bp}%
-        本人授权山东外国语职业技术大学，将本人毕业设计（论文）的全部或
-        部分内容编入有关数据库进行检索；有权保留毕业设计（论文）相关材
-        料并向国家主管部门或其指定机构送交论文的电子版和纸质版，允许论
-        文被查阅和借阅；有权可以采用影印、缩印或扫描等复制手段保存、汇
-        编学位论文。\par}};
-    \swut@declarationsignature{531.5bp}{565bp}
-      {\swut@authorizationyear}{\swut@authorizationmonth}
-      {\swut@authorizationday}
+  \clearpage\thispagestyle{empty}
+  \begin{tikzpicture}[remember picture,overlay,inner sep=0pt,outer sep=0pt]
+    \songti\rmfamily\fontsize{12bp}{23.34bp}\selectfont
+    \xeCJKsetup{PunctStyle=plain,CJKglue={\hskip 0pt}}
+    \swut@at{267.17}{85.92}{\heiti\fontsize{15bp}{18bp}\selectfont 诚信承诺书}
+    \swut@at{94.8}{130.32}{本人郑重声明：\kern-0.062bp所呈交的毕业设计\kern-0.062bp（论文、\kern-0.062bp创作）\kern-0.062bp是本人在指导教师的指导下独立开}
+    \swut@at{70.8}{153.62}{展工作所取得的成果。\kern-3.062bp尽我所知，\kern-3.062bp除了文中特别加以标注和致谢的内容外，\kern-3.062bp本毕业设计\kern-3.062bp（论}
+    \swut@at{70.8}{176.92}{文、\kern-3.062bp创作）\kern-3.062bp不包含任何其他个人或集体已经发表或撰写的成果作品。\kern-3.062bp对本毕业设计\kern-3.062bp（论文、}
+    \swut@at{70.8}{200.42}{创作）所涉及的研究工作作出贡献的其他个人和集体，均已在文中以明确方式标明。}
+    \swut@sign{253.92}{274.80}{308.12}{309.60}{\swut@commitmentyear}{\swut@commitmentmonth}{\swut@commitmentday}
+    \swut@at{244.67}{375.62}{\heiti\fontsize{15bp}{18bp}\selectfont 版权使用授权声明}
+    \swut@at{94.8}{420.02}{本人授权山东外国语职业技术大学，\kern-0.062bp将本人毕业设计\kern-0.062bp（论文、\kern-0.062bp创作）\kern-0.062bp的全部或部分内}
+    \swut@at{70.8}{443.32}{容编入有关数据库进行检索；\kern-0.062bp有权保留毕业设计\kern-0.062bp（论文、\kern-0.062bp创作）\kern-0.062bp相关材料并向国家主管部}
+    \swut@at{70.8}{466.52}{门或其指定机构送交其电子版和纸质版，\kern-0.083bp允许其被查阅和借阅；\kern-0.083bp有权采用影印、\kern-0.084bp缩印或扫}
+    \swut@at{70.8}{490.12}{描等复制手段保存、汇编。}
+    \swut@sign{543.62}{564.48}{597.82}{599.28}{\swut@authorizationyear}{\swut@authorizationmonth}{\swut@authorizationday}
   \end{tikzpicture}
-  \null
-  \clearpage
+  \null\clearpage
 }
 
 % ----------------------------------------------------------------------------
@@ -560,42 +502,20 @@
   \swut@title
   \endgroup}
 
-\fancypagestyle{swut-front}{%
+\newcommand{\swut@frontstyle}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\swut@pagenumber}}
+\newcommand{\swut@mainstyle}{%
   \fancyhf{}
-  % Extend into the binding offset so the footer is centered on the paper,
-  % rather than alternately following the shifted odd/even text blocks.
-  \fancyfootoffset[LO,RE]{0.5cm}
-  \renewcommand{\headrulewidth}{0pt}
+  \fancyhead[C]{%
+    \makebox[0pt]{\raisebox{-.5bp}[0pt][0pt]{\swut@runningheader}}%
+    \makebox[0pt]{\raisebox{-5.25bp}[0pt][0pt]{\rule{\dimexpr\headwidth+2.88bp\relax}{.72bp}}}}
   \fancyfoot[C]{\swut@pagenumber}
-}
-
-\fancypagestyle{swut-main}{%
-  \fancyhf{}
-  \fancyfootoffset[LO,RE]{0.5cm}
-  \fancyhead[C]{\swut@runningheader}
-  \fancyfoot[C]{\swut@pagenumber}
-  \renewcommand{\headrulewidth}{0.4pt}
-}
-
-% Keep chapter-opening pages consistent with the active matter style.
-\newcommand{\swut@setfrontplain}{%
-  \fancypagestyle{plain}{%
-    \fancyhf{}
-    \fancyfootoffset[LO,RE]{0.5cm}
-    \renewcommand{\headrulewidth}{0pt}
-    \fancyfoot[C]{\swut@pagenumber}
-  }%
-}
-
-\newcommand{\swut@setmainplain}{%
-  \fancypagestyle{plain}{%
-    \fancyhf{}
-    \fancyfootoffset[LO,RE]{0.5cm}
-    \fancyhead[C]{\swut@runningheader}
-    \fancyfoot[C]{\swut@pagenumber}
-    \renewcommand{\headrulewidth}{0.4pt}
-  }%
-}
+  \renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{swut-front}{\swut@frontstyle}
+\fancypagestyle{swut-main}{\swut@mainstyle}
+\newcommand{\swut@setfrontplain}{\fancypagestyle{plain}{\swut@frontstyle}}
+\newcommand{\swut@setmainplain}{\fancypagestyle{plain}{\swut@mainstyle}}
 
 \renewcommand{\frontmatter}{%
   \clearpage
@@ -608,6 +528,7 @@
 \renewcommand{\mainmatter}{%
   \clearpage
   \@mainmattertrue
+  \setlength{\topskip}{13.36bp}
   \pagenumbering{arabic}
   \pagestyle{swut-main}
   \swut@setmainplain
@@ -625,9 +546,7 @@
   \clearpage
   \@mainmattertrue
   \swut@originalappendix
-  % The Word template keeps one 18 bp body line between the appendix title
-  % and its first paragraph.
-  \ctexset{chapter/afterskip=18bp}%
+  \ctexset{chapter/aftername={\hspace{7.08bp}},chapter/beforeskip=15.94bp,chapter/afterskip=14.92bp}%
   \pagestyle{swut-main}
   \swut@setmainplain
 }
@@ -637,7 +556,7 @@
 % ----------------------------------------------------------------------------
 % A single measured gap is shared by all heading number/title combinations.
 \newlength{\swut@headingnumbergap}
-\setlength{\swut@headingnumbergap}{3bp}
+\setlength{\swut@headingnumbergap}{4.16bp}
 \newcommand{\swut@headingnumberseparator}{%
   \hspace{\swut@headingnumbergap}}
 \ctexset{
@@ -647,31 +566,30 @@
     aftername = \swut@headingnumberseparator,
     format = \setstretch{1}\centering\heiti\sffamily
       \fontsize{15bp}{22.5bp}\selectfont,
-    beforeskip = 12bp,
-    % Match the measured 12.3 bp visible gap before a following section.
-    afterskip = 13.3bp,
+    beforeskip = 15.83bp,
+    afterskip = 15.12bp,
     fixskip = true,
     pagestyle = swut-main
   },
   section = {
-    aftername = \swut@headingnumberseparator,
+    aftername = \hspace{3.89bp},
     format = \setstretch{1}\heiti\sffamily
       \fontsize{14bp}{21bp}\selectfont,
-    % The measured upper gap was about 4 bp narrower than the lower gap.
-    beforeskip = 4bp,
-    % Fine adjustment from the rendered Word/PDF title-to-body comparison.
-    aftertitle = \par\nobreak\vspace{0.95bp}\nobreak,
+    % Keep consecutive text and section titles on the Word grid.
+    beforeskip = 4.38bp,
+    % Measured gap before the first line of text.
+    aftertitle = \par\nobreak\vspace{1.84bp}\nobreak,
     afterskip = 0pt,
     afterindent = true
   },
   subsection = {
-    aftername = \swut@headingnumberseparator,
+    aftername = \hspace{3.89bp},
     format = \setstretch{1}\heiti\sffamily
       \fontsize{12bp}{18bp}\selectfont,
     % Keep the title one normal body-line step away on both sides.
-    beforeskip = 4bp,
-    % Match the measured 10.1 bp visible gap before body text.
-    aftertitle = \par\nobreak\vspace{-1.29bp}\nobreak,
+    beforeskip = 5.25bp,
+    % The third level shares the paragraph baseline grid.
+    aftertitle = \par\nobreak\vspace{.08bp}\nobreak,
     afterskip = 0pt,
     afterindent = true
   },
@@ -683,7 +601,7 @@
     afterindent = true,
     runin = false
   },
-  contentsname = {目\quad 录},
+  contentsname = {目\hspace{2em}录},
   listfigurename = {图表清单},
   listtablename = {图表清单},
   figurename = {图},
@@ -693,7 +611,7 @@
 % LaTeX suppresses a subsection's normal beforeskip when it immediately
 % follows another heading. Restore the same body-line gap in that case only.
 \pretocmd{\subsection}{%
-  \if@nobreak\vspace{4bp}\fi
+  \if@nobreak\vspace{5.25bp}\fi
 }{}{%
   \ClassWarning{swutthesis}{Unable to patch adjacent subsection spacing}%
 }
@@ -701,20 +619,30 @@
 % ----------------------------------------------------------------------------
 % 8. Abstracts, keywords, contents and lists
 % ----------------------------------------------------------------------------
+% Standalone introduction starts the Arabic sequence but does not increment chapter.
+% Word places chapter 1 one extra line below its usual chapter start.
+\newcommand{\swutfirstchapter}[1]{%
+  \ctexset{chapter/beforeskip=27.83bp,chapter/afterskip=15.30bp}
+  \chapter{#1}%
+  \ctexset{chapter/beforeskip=15.83bp,chapter/afterskip=15.12bp}}
+\newcommand{\swutintroduction}{%
+  {\ctexset{chapter/beforeskip=16.00bp,chapter/afterskip=15.10bp}\chapter*{引\hspace{2em}言}}%
+  \phantomsection\addcontentsline{toc}{chapter}{引言}%
+}
 \newenvironment{cnabstract}{%
   \frontmatter
   \thispagestyle{swut-front}
   \begingroup
   \setstretch{1}
-  \vspace*{12bp}
+  \vspace*{.72bp}
   \noindent\makebox[\textwidth][c]{%
-    \heiti\sffamily\fontsize{15bp}{22.5bp}\selectfont 摘\quad 要}\par
-  \vspace{18bp}
-  \songti\rmfamily\fontsize{12bp}{18bp}\selectfont
-  \setlength{\parindent}{24bp}
+    \heiti\sffamily\fontsize{15bp}{22.5bp}\selectfont 摘\hspace{2em}要}\par
+  \vspace{3.02bp}
+  \songti\rmfamily\fontsize{12bp}{23.34bp}\selectfont
+  \swut@bodyglue\setlength{\parindent}{24bp}
   \setlength{\parskip}{0pt}
   \indent\ignorespaces
-}{\par\endgroup}
+}{\par\endgroup\clearpage}
 
 % Warn about keyword counts without blocking compilation.
 \ExplSyntaxOn
@@ -754,7 +682,7 @@
 
 \newcommand{\cnkeywords}[1]{%
   \swutcheckcnkeywords{#1}%
-  \par\vspace{18bp}
+  \par\vspace{26.28bp}
   \noindent{\heiti\sffamily\fontsize{15bp}{22.5bp}\selectfont 关键词：}%
   {\songti\rmfamily\fontsize{12bp}{18bp}\selectfont #1}\par
 }
@@ -764,19 +692,19 @@
   \thispagestyle{swut-front}
   \begingroup
   \setstretch{1}
-  \vspace*{12bp}
+  \vspace*{-.48bp}
   \noindent\makebox[\textwidth][c]{%
-    \bfseries\rmfamily\fontsize{15bp}{22.5bp}\selectfont ABSTRACT}\par
-  \vspace{18bp}
-  \normalfont\rmfamily\fontsize{12bp}{18bp}\selectfont
-  \setlength{\parindent}{24bp}
+    \bfseries\rmfamily\fontsize{15bp}{22.5bp}\selectfont ABSTRACT\hspace{2.25bp}}\par
+  \vspace{3.54bp}
+  \normalfont\rmfamily\fontsize{12bp}{20.67bp}\selectfont
+  \swut@bodyglue\setlength{\parindent}{24bp}
   \setlength{\parskip}{0pt}
   \indent\ignorespaces
-}{\par\endgroup}
+}{\par\endgroup\clearpage}
 
 \newcommand{\enkeywords}[1]{%
   \swutcheckenkeywords{#1}%
-  \par\vspace{18bp}
+  \par\vspace{29.30bp}
   \noindent{\normalfont\rmfamily\fontsize{15bp}{22.5bp}\selectfont Keywords: }%
   {\normalfont\rmfamily\fontsize{12bp}{18bp}\selectfont #1}\par
 }
@@ -785,20 +713,21 @@
 \renewcommand{\cfttoctitlefont}{%
   \hfill\heiti\sffamily\fontsize{15bp}{22.5bp}\selectfont}
 \renewcommand{\cftaftertoctitle}{\hfill}
-\setlength{\cftbeforetoctitleskip}{12bp}
-\setlength{\cftaftertoctitleskip}{18bp}
-\renewcommand{\cftchapfont}{\songti\rmfamily\fontsize{12bp}{18bp}\selectfont}
-\renewcommand{\cftchappagefont}{\rmfamily\fontsize{12bp}{18bp}\selectfont}
-\renewcommand{\cftsecfont}{\songti\rmfamily\fontsize{12bp}{18bp}\selectfont}
-\renewcommand{\cftsecpagefont}{\rmfamily\fontsize{12bp}{18bp}\selectfont}
-\renewcommand{\cftsubsecfont}{\songti\rmfamily\fontsize{12bp}{18bp}\selectfont}
-\renewcommand{\cftsubsecpagefont}{\rmfamily\fontsize{12bp}{18bp}\selectfont}
+\setlength{\cftbeforetoctitleskip}{-8.23bp}
+\setlength{\cftaftertoctitleskip}{3.05bp}
+\renewcommand{\cftchapfont}{\songti\rmfamily\fontsize{12bp}{23.34bp}\selectfont}
+\renewcommand{\cftchappagefont}{\rmfamily\fontsize{12bp}{23.34bp}\selectfont}
+\renewcommand{\cftsecfont}{\songti\rmfamily\fontsize{12bp}{23.34bp}\selectfont}
+\renewcommand{\cftsecpagefont}{\rmfamily\fontsize{12bp}{23.34bp}\selectfont}
+\renewcommand{\cftsubsecfont}{\songti\rmfamily\fontsize{12bp}{23.34bp}\selectfont}
+\renewcommand{\cftsubsecpagefont}{\rmfamily\fontsize{12bp}{23.34bp}\selectfont}
 \newlength{\swut@tocnumbergap}
-\setlength{\swut@tocnumbergap}{3bp}
+\setlength{\swut@tocnumbergap}{0bp}
 % XeCJK supplies a 6 bp inter-script space after the normalized number box;
-% one shared 3 bp pullback leaves the Word-style 3 bp ordinary space.
+% keep the full 6 bp used in the Word contents.
 \newcommand{\swut@tocnumberseparator}{\hspace{-\swut@tocnumbergap}}
 \newcommand{\swut@tocchapternormalization}{\hspace{-.3em}}
+\renewcommand{\cftchappresnum}{\heiti}
 \renewcommand{\cftchapaftersnumb}{%
   \swut@tocchapternormalization\swut@tocnumberseparator}
 \renewcommand{\cftsecaftersnumb}{\swut@tocnumberseparator}
@@ -806,7 +735,14 @@
 \setlength{\cftbeforechapskip}{0pt}
 \setlength{\cftbeforesecskip}{0pt}
 \setlength{\cftbeforesubsecskip}{0pt}
-\renewcommand{\cftdotsep}{1}
+\setlength{\cftchapindent}{21bp}
+\setlength{\cftsecindent}{42bp}
+\setlength{\cftsubsecindent}{63bp}
+\setlength{\cftfigindent}{21bp}
+\setlength{\cfttabindent}{21bp}
+% Align the dots to Word's 3 bp tab grid starting at the paper edge.
+\renewcommand{\cftdot}{\hbox{\kern-1.8bp.\kern1.8bp}}
+\renewcommand{\cftdotsep}{0}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
@@ -830,21 +766,19 @@
 \renewcommand{\cfttabfillnum}[1]{%
   \swut@tocfillnum{\cfttableader}{\cfttabpagefont}{#1}%
     {\cfttabafterpnum}}
-\renewcommand{\cftfigpresnum}{图~}
-\renewcommand{\cfttabpresnum}{表~}
+\renewcommand{\cftfigpresnum}{图\hspace{6bp}}
+\renewcommand{\cfttabpresnum}{表\hspace{6bp}}
 % A single-digit chapter/item number such as "图 4.1" or "表 4.1" is followed
 % by the same approximately 3 bp gap used by numbered headings.
-\setlength{\cftfignumwidth}{2.78em}
-\setlength{\cfttabnumwidth}{2.78em}
+\setlength{\cftfignumwidth}{36bp}
+\setlength{\cfttabnumwidth}{36bp}
 
 \newcommand{\swuttableofcontents}{%
   \clearpage
-  % The contents form an independent front-matter sequence and therefore
-  % restart at roman page i; subsequent figure/table lists continue from it.
-  \setcounter{page}{1}
+  % Continue the Roman sequence established by the Chinese abstract.
   \pagestyle{swut-front}
   \swut@setfrontplain
-  {\setstretch{1}\songti\rmfamily\fontsize{12bp}{18bp}\selectfont
+  {\setstretch{1}\songti\rmfamily\fontsize{12bp}{23.34bp}\selectfont
     % Normalize each number box to the actual number width.  CTeX's chapter
     % label carries an extra .3 em space, cancelled separately by
     % \swut@tocchapternormalization; the actual separator is shared.
@@ -856,8 +790,8 @@
 
 \newcommand{\listoffiguresandtables}{%
   \clearpage
-  \chapter*{图表清单}
-  \thispagestyle{swut-front}
+  {\ctexset{chapter/beforeskip=2.50bp}\chapter*{图表清单}}
+  \thispagestyle{swut-front}\vspace{.18bp}
   % ctexbook writes an \addvspace entry for every chapter, including chapters
   % without a figure/table.  Ignoring those structural entries prevents empty
   % chapters from accumulating into conspicuous blank strips in the combined
@@ -897,11 +831,14 @@
 \renewcommand{\bottomfraction}{0.70}
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.75}
-\setlength{\heavyrulewidth}{1.5pt}
-\setlength{\lightrulewidth}{0.75pt}
-\setlength{\cmidrulewidth}{0.75pt}
+\setlength{\heavyrulewidth}{1.5bp}
+\setlength{\lightrulewidth}{0.75bp}
+\setlength{\cmidrulewidth}{0.75bp}
 \renewcommand{\arraystretch}{1.2}
-\newenvironment{swuttable}{\zihao{5}\singlespacing}{}
+% Set the line stretch before selecting the physical size; changing it
+% afterwards can restore the 12 bp body size in the current CTeX release.
+\newcommand{\swut@five}{\setstretch{1}\fontsize{10.5bp}{12.6bp}\selectfont}
+\newenvironment{swuttable}{\par\swut@five}{}
 % Full-width three-line table. The stretchable inter-column space keeps the
 % first and last rules aligned with the text block instead of the cell content.
 \newenvironment{swuttabular}[1]{%
@@ -910,16 +847,17 @@
   \end{tabular*}%
 }
 \newenvironment{swutlongtable}[1]{%
+  \par
   \begingroup
-  \zihao{5}\singlespacing
+  \swut@five
   \begin{longtable}{#1}%
 }{%
   \end{longtable}
   \endgroup
 }
-% Use in the repeated longtable head. The empty optional caption prevents a
+% Use in the repeated longtable head. The unnumbered caption prevents a
 % duplicate list-of-tables entry while retaining the original table number.
-\newcommand{\swutcontinuedcaption}[1]{\caption[]{#1（续表）}\\}
+\newcommand{\swutcontinuedcaption}[1]{\caption*{\tablename~\thetable（续）\enspace #1}\\}
 
 % Keep source order around large objects.  The relaxed float thresholds above
 % allow a deferred figure or table to share the next page with the following
@@ -928,12 +866,17 @@
 \AfterEndEnvironment{table}{\FloatBarrier}
 
 \numberwithin{equation}{chapter}
+% Do not let the book chapter reset count as a phantom first footnote.
+\counterwithout*{footnote}{chapter}
 \MakePerPage{footnote}
+\interfootnotelinepenalty=10000
 \renewcommand{\thefootnote}{\arabic{footnote}}
-\renewcommand{\footnotesize}{\zihao{-5}\singlespacing}
+\renewcommand{\footnotesize}{\def\baselinestretch{1}\fontsize{9bp}{10.8bp}\selectfont}
 
 \lstset{
-  basicstyle=\ttfamily\zihao{5}\singlespacing,
+  basicstyle=\swut@five\ttfamily,
+  commentstyle=\upshape,
+  upquote=true,
   backgroundcolor=\color{black!5},
   frame=none,
   numbers=none,
@@ -947,39 +890,41 @@
   % Listings stay in the text flow and may break naturally across pages.
   % Keeping them non-floating avoids half-page code panels being centred on
   % otherwise empty float pages.
-  % Listings contribute their own top line box.  Cancel its small surplus so
-  % the preceding body baseline and the first code baseline stay one normal
-  % body-line step apart.
-  aboveskip=-0.125\baselineskip,
+  % Leave a visible gap between shaded code and the preceding paragraph.
+  aboveskip=0.3\baselineskip,
   belowskip=0.5\baselineskip
 }
 
 % ----------------------------------------------------------------------------
 % 10. Bibliography and acknowledgements
 % ----------------------------------------------------------------------------
+\newif\ifswutbibintoc
+\swutbibintoctrue
 \defbibheading{bibliography}[\bibname]{%
-  \chapter*{#1}
+  {\ctexset{chapter/beforeskip=28.12bp}\chapter*{#1}}
   \thispagestyle{swut-main}
   \phantomsection
-  \addcontentsline{toc}{chapter}{#1}
+  \ifswutbibintoc\addcontentsline{toc}{chapter}{#1}\fi
 }
-\AtBeginBibliography{\zihao{5}\singlespacing}
+\AtBeginBibliography{%
+  \swut@five
+  \setlength{\rightskip}{0pt plus 4em}%
+  \setcounter{biburlucpenalty}{9000}%
+  \setcounter{biburllcpenalty}{9000}%
+  \setcounter{biburlnumpenalty}{9000}%
+}
 \setlength{\bibitemsep}{0pt}
 
 \newenvironment{acknowledgements}{%
   \clearpage
   \begingroup
-  \chapter*{致\hspace{2em}谢}
+  \ctexset{chapter/beforeskip=15.99bp,chapter/afterskip=14.87bp}\chapter*{致\hspace{2em}谢}
   \thispagestyle{swut-main}
   \phantomsection
   \addcontentsline{toc}{chapter}{致谢}
-  % Complete the title's 22.5 bp line box before the 18 bp body text begins.
-  % Without this compensation, a zero chapter after-skip places the first
-  % body baseline only about 11 bp below the title baseline.
-  \vspace{11.5bp}%
   \setstretch{1}%
-  \songti\rmfamily\fontsize{12bp}{18bp}\selectfont
-  \setlength{\parindent}{24bp}%
+  \songti\rmfamily\fontsize{12bp}{23.34bp}\selectfont
+  \swut@bodyglue\setlength{\parindent}{24bp}%
   \setlength{\parskip}{0pt}%
   \indent\ignorespaces
 }{\par\endgroup}
@@ -989,9 +934,9 @@
 % ----------------------------------------------------------------------------
 \AtBeginDocument{%
   \hypersetup{
-    pdftitle={\swut@title},
+    pdftitle={\ifswutguide 2027届软件工程毕业设计报告模板与写作指南\else\swut@title\fi},
     pdfauthor={\swut@author},
-    pdfsubject={山东外国语职业技术大学本科毕业设计（论文）}
+    pdfsubject={山东外国语职业技术大学2027届软件工程毕业设计报告}
   }
 }
 

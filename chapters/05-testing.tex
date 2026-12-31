@@ -1,0 +1,66 @@
+% 建议 1000～1500 字。至少 10 条，每条 7 个字段。此处的数据来自 examples/verify.py。
+% 跨页表只需写一次主表题，续表保留表头。改用自己的数据后再核对表格分页和公式。
+\chapter{系统测试与部署}
+\section{测试环境与测试方法}
+测试采用 Python 标准库的 unittest 框架\cite{unittest}。每条用例从独立的内存数据库开始，分别核对返回值和操作后的全部预约记录。测试使用本地 Apple 芯片计算机，Python 3.12.16，SQLite 3.55.0。用例不经过网络，测得的结果只反映预约规则的行为。
+
+\section{功能测试用例与结果}
+表~\ref{tab:cases} 覆盖空位查询、成功写入、重复预约、空值、无效时段和取消等场景。甲、乙代表两位不同学生。各行从空表开始执行，操作步骤中的预订均为当条用例的初始准备。A1 和 A2 是开放时段，B9 为无效时段。
+
+\begingroup
+\setlength{\tabcolsep}{2.2bp}
+\renewcommand{\arraystretch}{1.48}
+\newcommand{\casehead}{%
+  \toprule
+  \mbox{用例编号} & \mbox{测试模块} & \mbox{测试场景} &
+  \mbox{详细操作步骤} & \mbox{预期运行结果} & \mbox{实际运行结果} & \mbox{测试结论}\\
+  \midrule}
+\begin{swutlongtable}{@{}
+  >{\centering\arraybackslash}p{.098\linewidth}
+  >{\centering\arraybackslash}p{.098\linewidth}
+  >{\raggedright\arraybackslash}p{.113\linewidth}
+  >{\raggedright\arraybackslash}p{.209\linewidth}
+  >{\raggedright\arraybackslash}p{.163\linewidth}
+  >{\raggedright\arraybackslash}p{.163\linewidth}
+  >{\centering\arraybackslash}p{\dimexpr.156\linewidth-12\tabcolsep\relax}
+  @{}}
+  \caption{实验室预约规则功能测试}\label{tab:cases}\\
+  \casehead
+  \endfirsthead
+  \swutcontinuedcaption{实验室预约规则功能测试}
+  \casehead
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  01 & 查询 & 空闲时段 & 建立空表，查询 A1 的使用状态 & 空闲，空表 & 空闲，无记录 & 通过\\
+  02 & 查询 & 已有预约 & 甲预订 A1，再查询 A1 的状态 & 显示占用，保留甲的记录 & 已占用，保留甲的预约 & 通过\\
+  03 & 预约 & 首次提交 & 甲选择 A1 并提交一次预约 & 提交成功，新增一条记录 & 预约成功，A1 属于甲 & 通过\\
+  04 & 预约 & 重复占用 & 甲预订 A1，乙再提交 A1 & 提示冲突，不覆盖原记录 & 冲突，保留甲的预约 & 通过\\
+  05 & 预约 & 空值提交 & 甲不选时段，以空字符串提交 & 提示参数缺失，拒绝写入 & 参数缺失，未写入 & 通过\\
+  06 & 预约 & 无效参数 & 甲填写未开放的时段 B9 并提交 & 提示时段无效，拒绝写入 & 无效时段，未写入 & 通过\\
+  07 & 预约 & 不同时段 & 甲预订 A1，乙再提交 A2 & 提交成功，保留两条预约 & 预约成功，甲乙各一条 & 通过\\
+  08 & 取消 & 本人取消 & 甲预订 A1，再以甲的身份取消 & 取消成功，清空预约表 & 取消成功，空表 & 通过\\
+  09 & 取消 & 他人取消 & 甲预订 A1，乙尝试取消 A1 & 拒绝取消，保留甲的记录 & 未取消，保留甲的预约 & 通过\\
+  10 & 取消 & 无记录 & 建立空表，甲直接请求取消 A1 & 表仍为空 & 未取消，空表 & 通过\\
+\end{swutlongtable}
+\endgroup
+
+\par\begin{samepage}
+测试通过率按式~\eqref{eq:pass} 计算。
+\begin{equation}
+  P = \frac{N_{\mathrm{pass}}}{N_{\mathrm{run}}}\times 100\%
+  \label{eq:pass}
+\end{equation}
+式中，$N_{\mathrm{pass}}$ 为通过的用例数，$N_{\mathrm{run}}$ 为已执行的用例数。本次执行的十项用例均通过。该比例只描述选定用例的结果，无法据此推断尚未覆盖的场景。
+\end{samepage}
+
+\section{非功能测试}
+非本人取消用例验证了数据归属检查。若要检验网页响应时间和并发承载能力，需要在服务部署后，使用独立的负载发生器分组增加并发用户数，并记录延迟分布、吞吐量和错误率。可按 JMeter 的使用建议组织压测\cite{jmeter}。兼容性验证还需覆盖目标浏览器、分辨率及键盘操作。本地函数测试没有产生这些数据。
+
+\section{系统部署}
+当前原型使用内存数据库，关闭进程即清空记录。若改为长期运行的服务，应先配置持久化数据库，导入时段数据，再启动应用并配置反向代理\cite{nginx}。正式上线前需要验证备份与恢复过程\cite{backup}，并从网页提交一条预约，重启应用后重新查询，确认预约仍然有效。
+
+\section{测试结论与系统评价}
+在既定的顺序执行条件下，程序保留了先提交的预约，取消操作也没有删除其他用户的记录。测试没有覆盖网络重试、并发事务和真实身份认证。上述部署方案仍待实际部署验证。
